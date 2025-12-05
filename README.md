@@ -1,5 +1,10 @@
 # AI Agent Development Framework
 
+![Build Status](https://github.com/kc92/My-AI-Knowledge-Base/actions/workflows/build.yml/badge.svg)
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Python](https://img.shields.io/badge/python-3.11+-blue.svg)
+![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
+
 A comprehensive knowledge base for building effective, reliable, and safe AI agents. This framework synthesizes concepts from Andrew Ng's Agentic AI course, Anthropic's Claude documentation, context engineering principles, and AI safety research into a unified 5-phase workflow model.
 
 ---
