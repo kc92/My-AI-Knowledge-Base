@@ -1,0 +1,44 @@
+graph TD
+    subgraph "Defense-in-Depth Security Architecture"
+        direction TB
+
+        threat_vector_in("<b>Threat Vector In</b><br><i>(e.g., Malicious Input)</i>")
+        threat_vector_out("<b>Threat Vector Out</b><br><i>(e.g., Data Leakage)</i>")
+
+        L1("<b>Layer 1: Execution Plane</b><br>
+        - Sandbox agents (gVisor, Firecracker)<br>
+        - Network egress allowlists<br>
+        - Resource limits")
+        L2("<b>Layer 2: Data/Memory Plane</b><br>
+        - PII redaction (Presidio)<br>
+        - Memory TTLs<br>
+        - Private subnets for vector stores<br>
+        - Encryption at rest/transit")
+        L3("<b>Layer 3: Observability Plane</b><br>
+        - OpenTelemetry traces<br>
+        - Prompt/tool call logging<br>
+        - SIEM aggregation<br>
+        - Alert systems")
+
+        Statistics("<b>Key Statistics:</b><br>
+        - 39% unintended access without controls<br>
+        - 97% AI breaches lack access controls")
+
+        threat_vector_in --> L1
+        L1 --> L2
+        L2 --> L3
+        L3 --> threat_vector_out
+
+        L1 -. Blocks .-> threat_vector_in
+        L2 -. Blocks .-> L1
+        L3 -. Blocks .-> L2
+
+        classDef layerStyle fill:#e3f2fd,stroke:#42a5f5,stroke-width:2px,rx:5px,ry:5px;
+        class L1,L2,L3 layerStyle;
+
+        classDef threatStyle fill:#ffebee,stroke:#ef5350,stroke-width:2px;
+        class threat_vector_in,threat_vector_out threatStyle;
+
+        classDef statsStyle fill:#fffde7,stroke:#ffeb3b,stroke-width:2px;
+        class Statistics statsStyle;
+    end

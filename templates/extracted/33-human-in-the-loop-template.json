@@ -1,0 +1,92 @@
+{
+  "id": "33-human-in-the-loop",
+  "name": "33. Human-in-the-Loop",
+  "category": "agentic_pattern",
+  "pattern_type": "workflow",
+  "complexity": "high",
+  "portability": "conditional",
+  "tldr": "Integrate human intervention at critical decision points, for low-to-high-risk situations, or specifically for edge cases, allowing humans to review, approve, edit, or take over.",
+  "decision_criteria": {
+    "when_to_use": [
+      "High-stakes decisions where AI errors could have significant consequences.",
+      "Regulatory compliance environments where human oversight is mandated.",
+      "To handle edge cases that generative AI models struggle with or hallucinate on.",
+      "When user credentials or sensitive actions are required (e.g., logging into a service).",
+      "For quality assurance and continuous improvement cycles."
+    ],
+    "use_cases": [
+      "Content moderation",
+      "Medical diagnosis and treatment planning",
+      "Legal document review",
+      "Financial transaction approval",
+      "Autonomous driving (safety override)",
+      "Customer service (escalation to human agents)",
+      "Any agentic system needing credential input"
+    ],
+    "best_for": [
+      "customer service"
+    ],
+    "pros": [
+      "**Increased Trust:** Builds confidence in the system by ensuring human oversight at critical junctures.",
+      "**Reduced Risk:** Mitigates the impact of AI errors, especially in sensitive or high-risk applications.",
+      "**Handles Edge Cases:** Allows humans to resolve complex or unforeseen situations that AI cannot.",
+      "**Improved Learning:** Human feedback and interventions can be used to refine and train AI models."
+    ],
+    "cons": [
+      "**Increased Latency:** Requires waiting for human review or intervention, adding delays to the workflow.",
+      "**Operational Cost:** Involves human labor, which can be expensive and may not scale as efficiently as purely automated processes.",
+      "**User Friction:** If implemented poorly, frequent interruptions can frustrate users.",
+      "**Context Transfer:** Effectively transferring full context from the AI to the human for review can be challenging.",
+      "**Alert Fatigue:** Humans might become desensitized to review requests if they are too frequent or not critical."
+    ],
+    "anti_patterns": []
+  },
+  "detection_signature": {
+    "imports": [
+      "langchain",
+      "langgraph",
+      "chain"
+    ],
+    "class_patterns": [],
+    "function_patterns": [
+      "def\\s+\\w+_chain\\(",
+      "\\.chain\\("
+    ],
+    "architectural_markers": [
+      "SequentialChain",
+      "SimpleSequentialChain"
+    ],
+    "config_markers": {}
+  },
+  "implementation_steps": [
+    {
+      "step_number": 1,
+      "title": "Define workflow steps",
+      "description": "Break down the task into sequential steps",
+      "code_snippet": null,
+      "framework_specific": false
+    },
+    {
+      "step_number": 2,
+      "title": "Implement step execution",
+      "description": "Create execution logic for each step",
+      "code_snippet": null,
+      "framework_specific": false
+    },
+    {
+      "step_number": 3,
+      "title": "Add validation and error handling",
+      "description": "Validate outputs and handle failures",
+      "code_snippet": null,
+      "framework_specific": false
+    }
+  ],
+  "customization_points": [],
+  "langchain_template": "",
+  "langgraph_template": "",
+  "pydantic_ai_template": "",
+  "crewai_template": "",
+  "setup_requirements": [],
+  "integration_notes": "",
+  "testing_guidance": ""
+}

@@ -1,0 +1,58 @@
+{
+  "id": "32-exception-handling-recovery",
+  "name": "32. Exception Handling & Recovery",
+  "category": "agentic_pattern",
+  "pattern_type": "architecture",
+  "complexity": "high",
+  "portability": "conditional",
+  "tldr": "Catch errors in agentic workflows, classify them (permanent vs. temporary), and execute appropriate recovery actions (retry, fallback, emergency response, human intervention) to ensure continuity.",
+  "decision_criteria": {
+    "when_to_use": [
+      "In virtually every agentic pattern, as a foundational layer for robustness.",
+      "Specifically, in production systems where error handling is critical.",
+      "Quality assurance processes to identify and manage failures.",
+      "Cost management, to prevent runaway costs from failed or looping processes.",
+      "Any system where vital and critical mistakes must be accounted for and mitigated."
+    ],
+    "use_cases": [
+      "Enterprise AI deployments (due to the need for fail-safes and robust recovery)",
+      "Production systems and services",
+      "Financial transaction processing",
+      "Critical infrastructure management",
+      "Any workflow with potential for system outages or data corruption"
+    ],
+    "best_for": [
+      "content generation",
+      "customer service"
+    ],
+    "pros": [
+      "**Performance Visibility:** Provides clear insights into what's failing, why, and available recourse.",
+      "**User Trust:** Increases confidence in the system due to built-in fallbacks and recovery mechanisms.",
+      "**Robustness:** Makes agentic workflows resilient to unexpected issues and failures.",
+      "**Operational Continuity:** Minimizes downtime and ensures tasks can proceed despite errors."
+    ],
+    "cons": [
+      "**Infrastructure Complexity:** Requires significant effort to design and implement comprehensive error classification and recovery strategies.",
+      "**False Alarms:** Improperly configured alerts can lead to \"alert fatigue,\" diminishing responsiveness to genuine issues.",
+      "**Retry Logic Challenges:** Determining optimal retry attempts and backoff strategies is critical to avoid indefinite loops or resource exhaustion.",
+      "**Recovery Overhead:** Recovery processes can add latency and consume additional resources."
+    ],
+    "anti_patterns": []
+  },
+  "detection_signature": {
+    "imports": [],
+    "class_patterns": [],
+    "function_patterns": [],
+    "architectural_markers": [],
+    "config_markers": {}
+  },
+  "implementation_steps": [],
+  "customization_points": [],
+  "langchain_template": "",
+  "langgraph_template": "",
+  "pydantic_ai_template": "",
+  "crewai_template": "",
+  "setup_requirements": [],
+  "integration_notes": "",
+  "testing_guidance": ""
+}

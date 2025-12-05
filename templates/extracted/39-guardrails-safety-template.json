@@ -1,0 +1,92 @@
+{
+  "id": "39-guardrails-safety",
+  "name": "39. Guardrails & Safety",
+  "category": "agentic_pattern",
+  "pattern_type": "safety",
+  "complexity": "high",
+  "portability": "conditional",
+  "tldr": "Implement checks for all inputs and outputs to detect and mitigate harmful content, personal identifiable information (PII), and injection attacks. Classify risk levels and apply appropriate controls like redaction, blocking, or sandboxing.",
+  "decision_criteria": {
+    "when_to_use": [
+      "For any AI system, especially those that are public-facing or handle sensitive information.",
+      "In applications where brand reputation, user safety, and regulatory compliance are critical.",
+      "To prevent malicious injections, data leaks, or generation of harmful content."
+    ],
+    "use_cases": [
+      "Customer-facing chatbots and virtual assistants.",
+      "Content generation platforms (e.g., for marketing, news).",
+      "Data processing and analysis systems handling user data.",
+      "Any system with open text input boxes (e.g., search bars, comment sections).",
+      "Enterprise applications with strict security and privacy requirements."
+    ],
+    "best_for": [
+      "content generation"
+    ],
+    "pros": [
+      "**Risk Mitigation:** Significantly reduces the risk of security breaches, privacy violations, and reputational damage.",
+      "**Compliance:** Helps systems adhere to data privacy regulations (e.g., GDPR, HIPAA) and ethical AI guidelines.",
+      "**User Safety:** Protects users from exposure to harmful, biased, or inappropriate content generated or passed through the system.",
+      "**Brand Protection:** Safeguards the organization's image by preventing the system from producing undesirable outputs.",
+      "**Upstream Detection:** Catching issues early in the workflow (input) is more effective than downstream."
+    ],
+    "cons": [
+      "**False Positives:** Overly aggressive guardrails can mistakenly flag legitimate inputs or outputs, leading to user frustration.",
+      "**Increased Friction:** Can add steps or restrictions to the user experience if not implemented carefully.",
+      "**Complexity:** Designing and maintaining comprehensive guardrails for diverse threats and content types is complex.",
+      "**Evolving Threats:** Requires continuous updates and adaptation to new injection techniques and malicious content patterns.",
+      "**Performance Overhead:** Scanning and filtering all inputs/outputs can introduce latency and computational cost."
+    ],
+    "anti_patterns": []
+  },
+  "detection_signature": {
+    "imports": [
+      "guardrails",
+      "validator"
+    ],
+    "class_patterns": [],
+    "function_patterns": [
+      "def\\s+validate_",
+      "def\\s+check_pii"
+    ],
+    "architectural_markers": [
+      "Guard",
+      "Validator",
+      "input_filter"
+    ],
+    "config_markers": {}
+  },
+  "implementation_steps": [
+    {
+      "step_number": 1,
+      "title": "Implement input validation",
+      "description": "Add checks for harmful content and PII",
+      "code_snippet": null,
+      "framework_specific": false
+    },
+    {
+      "step_number": 2,
+      "title": "Add output filtering",
+      "description": "Scan and filter generated outputs",
+      "code_snippet": null,
+      "framework_specific": false
+    },
+    {
+      "step_number": 3,
+      "title": "Configure monitoring",
+      "description": "Set up logging and alerting for violations",
+      "code_snippet": null,
+      "framework_specific": false
+    }
+  ],
+  "customization_points": [],
+  "langchain_template": "",
+  "langgraph_template": "",
+  "pydantic_ai_template": "",
+  "crewai_template": "",
+  "setup_requirements": [
+    "presidio-anonymizer",
+    "presidio-analyzer"
+  ],
+  "integration_notes": "",
+  "testing_guidance": ""
+}

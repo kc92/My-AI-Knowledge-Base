@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "ai-framework-kb": {
+      "command": "python",
+      "args": ["-m", "build.mcp_server", "--output", "ai-ready"],
+      "description": "AI Framework Knowledge Base MCP Server",
+      "tools": [
+        "search_docs",
+        "get_guide",
+        "list_guides",
+        "get_entities",
+        "graph_query",
+        "get_related"
+      ],
+      "resources": [
+        "kb://index",
+        "kb://entities",
+        "kb://guides/*"
+      ],
+      "prompts": [
+        "rag_prompt",
+        "concept_explanation"
+      ]
+    }
+  }
+}

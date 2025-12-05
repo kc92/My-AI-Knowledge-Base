@@ -1,0 +1,68 @@
+# Pattern Detection Signature for RAG (Retrieval Augmented Generation)
+pattern_id: "34-retrieval-rag"
+pattern_name: "RAG"
+
+detection_rules:
+  imports:
+    - "langchain.vectorstores"
+    - "langchain.embeddings"
+    - "langchain.retrievers"
+    - "chromadb"
+    - "pinecone"
+    - "qdrant"
+    - "weaviate"
+    - "faiss"
+    - "sentence_transformers"
+
+  class_patterns:
+    - regex: "class\\s+\\w*Retriever\\w*"
+      description: "Retriever classes"
+    - regex: "class\\s+\\w*VectorStore\\w*"
+      description: "Vector store classes"
+    - regex: "class\\s+\\w*Embedder\\w*"
+      description: "Embedding classes"
+
+  function_patterns:
+    - regex: "def\\s+embed_\\w+\\("
+      description: "Embedding functions"
+    - regex: "def\\s+retrieve\\("
+      description: "Retrieve function"
+    - regex: "def\\s+chunk_\\w+\\("
+      description: "Chunking functions"
+    - regex: "def\\s+rerank\\("
+      description: "Reranking function"
+
+  architectural_markers:
+    - pattern: "vectorstore.*similarity_search"
+      description: "Vector store similarity search"
+    - pattern: "embeddings.*embed_documents"
+      description: "Document embedding"
+    - pattern: "retriever.*get_relevant_documents"
+      description: "Document retrieval"
+    - pattern: "chunk_size|chunk_overlap"
+      description: "Chunking configuration"
+
+  variable_patterns:
+    - regex: "vector_store\\s*="
+      description: "Vector store variable"
+    - regex: "embeddings?\\s*="
+      description: "Embeddings variable"
+    - regex: "retriever\\s*="
+      description: "Retriever variable"
+    - regex: "chunks?\\s*="
+      description: "Chunks variable"
+
+  config_markers:
+    - key: "vector_store"
+      description: "Vector store config"
+    - key: "embeddings"
+      description: "Embeddings config"
+    - key: "chunk_size"
+      description: "Chunk size config"
+    - key: "top_k"
+      description: "Top-k retrieval config"
+
+thresholds:
+  low_confidence: 3
+  medium_confidence: 5
+  high_confidence: 8

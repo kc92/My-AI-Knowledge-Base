@@ -1,0 +1,56 @@
+{
+  "id": "35-inter-agent-communication",
+  "name": "35. Inter-Agent Communication",
+  "category": "agentic_pattern",
+  "pattern_type": "architecture",
+  "complexity": "high",
+  "portability": "conditional",
+  "tldr": "Agents communicate through a structured messaging system with defined protocols, including message IDs for tracking, expiration times, and security checks.",
+  "decision_criteria": {
+    "when_to_use": [
+      "In multi-agent systems where agents need to exchange information, coordinate actions, or collaborate on tasks.",
+      "When a clear, auditable communication trail between agents is required.",
+      "In distributed agent systems where robust message handling is critical."
+    ],
+    "use_cases": [
+      "Orchestration of complex multi-agent workflows.",
+      "Distributed problem-solving systems.",
+      "Smart city systems (highly complex, high-level theoretical application).",
+      "Prototyping automated company structures (experimental)."
+    ],
+    "best_for": [
+      "research"
+    ],
+    "pros": [
+      "**Fault Isolation:** Allows precise identification of which agent is responsible for an issue or conflict.",
+      "**Structured Interaction:** Enforces clear protocols for agents to communicate, reducing ambiguity.",
+      "**Scalability (Theoretical):** Enables the addition of more agents and interactions in a managed way.",
+      "**Auditable:** Provides a clear log of all communications for debugging and analysis."
+    ],
+    "cons": [
+      "**High Complexity:** Extremely challenging to implement and manage effectively, often leading to \"spaghetti\" architectures.",
+      "**Debugging Nightmare:** Tracing communications and states across multiple agents at a particular point in time is very difficult.",
+      "**Context Overload:** Conversation history can quickly become too long, leading to context window issues and token consumption.",
+      "**Looping/Stuck Agents:** Need robust mechanisms to detect and break infinite communication loops or unstick agents.",
+      "**Hallucination & Misfiring Risk:** Language models communicating can still misinterpret messages or hallucinate, especially without strong control.",
+      "**Not Production Ready (Generally):** Currently, often considered experimental for production systems due to the challenges in reliability and scalability."
+    ],
+    "anti_patterns": []
+  },
+  "detection_signature": {
+    "imports": [],
+    "class_patterns": [],
+    "function_patterns": [],
+    "architectural_markers": [],
+    "config_markers": {}
+  },
+  "implementation_steps": [],
+  "customization_points": [],
+  "langchain_template": "",
+  "langgraph_template": "",
+  "pydantic_ai_template": "",
+  "crewai_template": "",
+  "setup_requirements": [],
+  "integration_notes": "",
+  "testing_guidance": ""
+}

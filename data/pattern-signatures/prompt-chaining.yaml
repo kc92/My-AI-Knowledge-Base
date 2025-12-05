@@ -1,0 +1,61 @@
+# Pattern Detection Signature for Prompt Chaining
+pattern_id: "22-prompt-chaining"
+pattern_name: "Prompt Chaining"
+
+# Detection rules - if multiple match, confidence increases
+detection_rules:
+  # Code imports that indicate this pattern
+  imports:
+    - "langchain.chains"
+    - "SequentialChain"
+    - "SimpleSequentialChain"
+    - "LLMChain"
+    - "langgraph.graph"
+    - "StateGraph"
+
+  # Class name patterns
+  class_patterns:
+    - regex: "class\\s+\\w*Chain\\w*"
+      description: "Classes with 'Chain' in the name"
+    - regex: "class\\s+\\w*Pipeline\\w*"
+      description: "Classes with 'Pipeline' in the name"
+
+  # Function name patterns
+  function_patterns:
+    - regex: "def\\s+\\w*_chain\\("
+      description: "Functions ending with '_chain'"
+    - regex: "def\\s+process_\\w+_steps?\\("
+      description: "Functions for processing steps"
+    - regex: "def\\s+execute_pipeline\\("
+      description: "Pipeline execution functions"
+
+  # Architectural markers (code patterns)
+  architectural_markers:
+    - pattern: "chain1.*chain2"
+      description: "Sequential chain composition"
+    - pattern: "step1_output.*step2_input"
+      description: "Passing output between steps"
+    - pattern: "validate.*output"
+      description: "Output validation between steps"
+
+  # Variable naming patterns
+  variable_patterns:
+    - regex: "\\w+_chain\\s*="
+      description: "Variables ending with '_chain'"
+    - regex: "step\\d+_\\w+"
+      description: "Step-numbered variables (step1_, step2_, etc.)"
+
+  # Configuration indicators
+  config_markers:
+    - key: "chains"
+      description: "Configuration with 'chains' key"
+    - key: "steps"
+      description: "Configuration with 'steps' key"
+    - key: "pipeline"
+      description: "Configuration with 'pipeline' key"
+
+# Minimum matches required for detection
+thresholds:
+  low_confidence: 2    # At least 2 indicators
+  medium_confidence: 4  # At least 4 indicators
+  high_confidence: 6    # At least 6 indicators

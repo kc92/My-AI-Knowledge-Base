@@ -1,0 +1,196 @@
+# AI Framework Builder Configuration
+# Controls how markdown documentation is transformed into AI-readable formats
+
+version: "1.0.0"
+
+# Source configuration
+source:
+  # Directory containing markdown source files
+  directory: "."
+  # File patterns to include
+  patterns:
+    - "*.md"
+  # Files to exclude
+  exclude:
+    - "README.md"      # Index file, processed separately
+    - "CHANGELOG.md"   # Changelog, processed separately
+    - "GLOSSARY.md"    # Glossary, processed separately
+    - "QUICKSTART.md"  # Quickstart, processed separately
+
+# Output configuration
+output:
+  # Base directory for all generated files
+  directory: "ai-ready"
+
+  # Format-specific settings
+  formats:
+    json:
+      enabled: true
+      directory: "json"
+      pretty_print: true
+      indent: 2
+
+    yaml:
+      enabled: true
+      directory: "yaml"
+      default_flow_style: false
+      allow_unicode: true
+
+    jsonld:
+      enabled: true
+      directory: "jsonld"
+      context_url: "https://workflow.dev/context.jsonld"
+
+# Chunking configuration for RAG
+chunking:
+  # Target chunk size in tokens
+  target_size: 512
+  # Maximum chunk size
+  max_size: 1024
+  # Minimum chunk size (don't create chunks smaller than this)
+  min_size: 100
+  # Overlap between chunks (for context continuity)
+  overlap: 50
+  # Chunking strategy: "section" | "paragraph" | "sentence" | "fixed"
+  strategy: "section"
+  # Preserve code blocks (don't split them)
+  preserve_code_blocks: true
+  # Preserve tables
+  preserve_tables: true
+
+# Embedding configuration
+embeddings:
+  # Model to use: "openai" | "sentence-transformers" | "local"
+  model: "openai"
+  # OpenAI model name
+  openai_model: "text-embedding-3-small"
+  # Sentence transformers model
+  local_model: "all-MiniLM-L6-v2"
+  # Embedding dimensions
+  dimensions: 1536
+  # Batch size for embedding generation
+  batch_size: 100
+  # Cache embeddings to avoid regeneration
+  cache: true
+
+# Knowledge graph configuration
+graph:
+  # Enable graph generation
+  enabled: true
+  # Node types to extract
+  node_types:
+    - Guide
+    - Section
+    - Concept
+    - Pattern
+    - CodeExample
+    - Tool
+    - Technology
+    - BestPractice
+    - AntiPattern
+  # Relationship types
+  relationship_types:
+    - CONTAINS
+    - REFERENCES
+    - IMPLEMENTS
+    - CONTRASTS
+    - REQUIRES
+    - USES
+    - EXTENDS
+    - DEFINES
+    - DEMONSTRATES
+    - WARNS_AGAINST
+    - RECOMMENDS
+  # Export formats
+  exports:
+    - json
+    - neo4j
+    - networkx
+
+# Content extraction settings
+extraction:
+  # Extract code examples
+  code_examples:
+    enabled: true
+    # Detect language from code content if not specified
+    auto_detect_language: true
+    # Extract imports and dependencies
+    analyze_imports: true
+
+  # Extract decision trees
+  decision_trees:
+    enabled: true
+    # Look for mermaid diagrams
+    mermaid: true
+    # Look for numbered decision lists
+    numbered_lists: true
+
+  # Extract comparison tables
+  comparison_tables:
+    enabled: true
+    # Minimum columns to be considered a comparison table
+    min_columns: 2
+
+  # Extract best practices
+  best_practices:
+    enabled: true
+    # Keywords that indicate best practices
+    keywords:
+      - "Best Practice"
+      - "Recommendation"
+      - "Do:"
+      - "Should:"
+
+  # Extract anti-patterns
+  anti_patterns:
+    enabled: true
+    # Keywords that indicate anti-patterns
+    keywords:
+      - "Anti-Pattern"
+      - "Don't:"
+      - "Avoid:"
+      - "Warning:"
+
+# Metadata inference
+metadata:
+  # Infer category from filename/content
+  infer_category: true
+  # Infer difficulty from content complexity
+  infer_difficulty: true
+  # Calculate estimated read time
+  calculate_read_time: true
+  # Words per minute for read time calculation
+  words_per_minute: 200
+
+# Validation settings
+validation:
+  # Validate output against JSON schemas
+  schema_validation: true
+  # Check for broken internal links
+  link_validation: true
+  # Validate code example syntax (basic)
+  code_validation: false
+  # Fail build on validation errors
+  fail_on_error: true
+
+# Watch mode settings (for development)
+watch:
+  # Debounce delay in milliseconds
+  debounce: 500
+  # Patterns to watch
+  patterns:
+    - "*.md"
+  # Patterns to ignore
+  ignore:
+    - "ai-ready/**"
+    - ".git/**"
+    - "__pycache__/**"
+
+# Logging configuration
+logging:
+  # Log level: DEBUG | INFO | WARNING | ERROR
+  level: INFO
+  # Log format
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  # Log to file
+  file: null

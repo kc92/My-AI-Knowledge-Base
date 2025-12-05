@@ -1,0 +1,101 @@
+# Security Best Practices Checklist
+checklist_id: "security"
+checklist_name: "Security & Safety"
+category: "safety"
+
+checks:
+  - id: "pii-detection"
+    name: "PII Detection Implemented"
+    description: "Check if PII (Personally Identifiable Information) detection is implemented"
+    severity: "critical"
+    auto_fixable: true
+    detection:
+      patterns:
+        - "presidio"
+        - "detect.*pii"
+        - "pii.*detect"
+        - "anonymize"
+    fix_suggestion: "Implement Presidio for PII detection and anonymization"
+    reference: "39-guardrails-safety.md"
+
+  - id: "input-validation"
+    name: "Input Validation"
+    description: "Validate all user inputs before processing"
+    severity: "critical"
+    auto_fixable: true
+    detection:
+      patterns:
+        - "validate.*input"
+        - "input.*validation"
+        - "sanitize.*input"
+    fix_suggestion: "Add input validation layer to check for malicious content"
+    reference: "39-guardrails-safety.md"
+
+  - id: "prompt-injection-protection"
+    name: "Prompt Injection Protection"
+    description: "Protection against prompt injection attacks"
+    severity: "critical"
+    auto_fixable: true
+    detection:
+      patterns:
+        - "IGNORE PREVIOUS"
+        - "prompt.*injection"
+        - "injection.*check"
+    fix_suggestion: "Add prompt injection detection patterns"
+    reference: "39-guardrails-safety.md"
+
+  - id: "output-filtering"
+    name: "Output Content Filtering"
+    description: "Filter outputs for harmful or inappropriate content"
+    severity: "high"
+    auto_fixable: true
+    detection:
+      patterns:
+        - "filter.*output"
+        - "output.*filter"
+        - "validate.*output"
+    fix_suggestion: "Implement output filtering for harmful content"
+    reference: "39-guardrails-safety.md"
+
+  - id: "secrets-management"
+    name: "Secrets Management"
+    description: "API keys and secrets properly managed"
+    severity: "critical"
+    auto_fixable: false
+    detection:
+      patterns:
+        - "os\\.environ"
+        - "dotenv"
+        - "vault"
+      anti_patterns:
+        - "api_key\\\\s*=\\\\s*[\"']sk-"
+        - "password\\\\s*=\\\\s*[\"'][^\"']+[\"']"
+    fix_suggestion: "Use environment variables or secrets manager (not hardcoded)"
+    reference: "Production_Operations_Guide.md"
+
+  - id: "rate-limiting"
+    name: "Rate Limiting"
+    description: "Rate limiting implemented to prevent abuse"
+    severity: "high"
+    auto_fixable: true
+    detection:
+      patterns:
+        - "ratelimit"
+        - "throttle"
+        - "slowapi"
+    fix_suggestion: "Add rate limiting middleware"
+    reference: "Production_Operations_Guide.md"
+
+  - id: "authentication"
+    name: "Authentication Layer"
+    description: "Authentication implemented for protected resources"
+    severity: "critical"
+    auto_fixable: false
+    detection:
+      patterns:
+        - "authenticate"
+        - "jwt"
+        - "oauth"
+        - "@require_auth"
+    fix_suggestion: "Implement authentication layer (JWT, OAuth, etc.)"
+    reference: "Production_Operations_Guide.md"

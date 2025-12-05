@@ -1,0 +1,112 @@
+# Production Readiness Checklist
+checklist_id: "production-readiness"
+checklist_name: "Production Readiness"
+category: "production"
+
+checks:
+  - id: "environment-config"
+    name: "Environment-based Configuration"
+    description: "Configuration varies by environment (dev/staging/prod)"
+    severity: "high"
+    auto_fixable: false
+    detection:
+      patterns:
+        - "os\\.environ\\.get"
+        - "config\\."
+        - "settings\\."
+    fix_suggestion: "Use environment variables for configuration"
+    reference: "Production_Operations_Guide.md"
+
+  - id: "testing"
+    name: "Automated Tests"
+    description: "Unit and integration tests exist"
+    severity: "high"
+    auto_fixable: false
+    detection:
+      patterns:
+        - "pytest"
+        - "unittest"
+        - "def test_"
+        - "test_.*\\.py"
+    fix_suggestion: "Add pytest tests with good coverage"
+    reference: "20-brain-trust-evals-framework.md"
+
+  - id: "cicd-pipeline"
+    name: "CI/CD Pipeline"
+    description: "CI/CD pipeline configured"
+    severity: "medium"
+    auto_fixable: false
+    detection:
+      files:
+        - ".github/workflows"
+        - ".gitlab-ci.yml"
+        - "Jenkinsfile"
+        - ".circleci"
+    fix_suggestion: "Set up GitHub Actions or similar CI/CD"
+    reference: "13-cicd-automation.md"
+
+  - id: "docker-containerization"
+    name: "Docker Containerization"
+    description: "Application containerized with Docker"
+    severity: "medium"
+    auto_fixable: false
+    detection:
+      files:
+        - "Dockerfile"
+        - "docker-compose.yml"
+    fix_suggestion: "Create Dockerfile for containerization"
+    reference: "Production_Operations_Guide.md"
+
+  - id: "dependency-management"
+    name: "Dependency Management"
+    description: "Dependencies properly managed and locked"
+    severity: "high"
+    auto_fixable: false
+    detection:
+      files:
+        - "requirements.txt"
+        - "pyproject.toml"
+        - "Pipfile.lock"
+        - "poetry.lock"
+    fix_suggestion: "Use requirements.txt or poetry for dependency management"
+    reference: "Production_Operations_Guide.md"
+
+  - id: "documentation"
+    name: "Documentation"
+    description: "README and API documentation exist"
+    severity: "low"
+    auto_fixable: false
+    detection:
+      files:
+        - "README.md"
+        - "docs/"
+        - "API.md"
+    fix_suggestion: "Add README.md with setup and usage instructions"
+    reference: ""
+
+  - id: "caching"
+    name: "Caching Strategy"
+    description: "Caching implemented for expensive operations"
+    severity: "medium"
+    auto_fixable: false
+    detection:
+      patterns:
+        - "cache"
+        - "redis"
+        - "memcached"
+        - "@lru_cache"
+    fix_suggestion: "Add caching for repeated LLM calls or expensive computations"
+    reference: "36-resource-aware-optimization.md"
+
+  - id: "resource-limits"
+    name: "Resource Limits"
+    description: "Resource limits configured (memory, CPU, concurrency)"
+    severity: "medium"
+    auto_fixable: false
+    detection:
+      patterns:
+        - "max_workers"
+        - "pool_size"
+        - "memory_limit"
+    fix_suggestion: "Configure resource limits to prevent resource exhaustion"
+    reference: "36-resource-aware-optimization.md"

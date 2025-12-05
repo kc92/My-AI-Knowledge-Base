@@ -1,0 +1,30 @@
+# AI Framework Builder - Core Dependencies
+# Install with: pip install -r requirements.txt
+# For development: pip install -e ".[dev,all]"
+
+# Core dependencies
+mistune>=3.0.0
+pyyaml>=6.0
+jsonschema>=4.20.0
+rdflib>=7.0.0
+tiktoken>=0.5.0
+rich>=13.0.0
+click>=8.1.0
+watchdog>=3.0.0
+pydantic>=2.5.0
+
+# Optional - Embeddings (install with: pip install -r requirements.txt[embeddings])
+# numpy>=1.24.0
+# faiss-cpu>=1.7.4
+# openai>=1.0.0
+# sentence-transformers>=2.2.0
+
+# Optional - Graph (install with: pip install -r requirements.txt[graph])
+# networkx>=3.2.0
+# pyvis>=0.3.2
+
+# Optional - MCP (install with: pip install -r requirements.txt[mcp])
+# mcp>=1.0.0
+
+# For full installation with all optional dependencies:
+# pip install -e ".[all]"

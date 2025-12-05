@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workflow.dev/schemas/code-example.schema.json",
+  "title": "Code Example Schema",
+  "description": "Schema for extracted code examples from framework guides",
+  "type": "object",
+  "required": ["id", "language", "code", "source"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Unique identifier for the code example"
+    },
+    "language": {
+      "type": "string",
+      "description": "Programming language",
+      "examples": ["python", "typescript", "yaml", "json", "bash", "mermaid"]
+    },
+    "code": {
+      "type": "string",
+      "description": "The actual code content"
+    },
+    "source": {
+      "type": "object",
+      "required": ["guide_id", "section_id"],
+      "properties": {
+        "guide_id": {
+          "type": "string",
+          "description": "ID of the parent guide"
+        },
+        "guide_title": {
+          "type": "string",
+          "description": "Title of the parent guide"
+        },
+        "section_id": {
+          "type": "string",
+          "description": "ID of the containing section"
+        },
+        "section_title": {
+          "type": "string",
+          "description": "Title of the containing section"
+        },
+        "line_start": {
+          "type": "integer",
+          "description": "Starting line in source file"
+        },
+        "line_end": {
+          "type": "integer",
+          "description": "Ending line in source file"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "purpose": {
+          "type": "string",
+          "description": "What this code demonstrates"
+        },
+        "context": {
+          "type": "string",
+          "description": "Surrounding text context"
+        },
+        "title": {
+          "type": "string",
+          "description": "Optional title from comment or preceding text"
+        },
+        "line_count": {
+          "type": "integer",
+          "description": "Number of lines of code"
+        },
+        "char_count": {
+          "type": "integer",
+          "description": "Character count"
+        },
+        "is_complete": {
+          "type": "boolean",
+          "description": "Whether this is a complete, runnable example"
+        },
+        "is_snippet": {
+          "type": "boolean",
+          "description": "Whether this is a partial snippet"
+        }
+      }
+    },
+    "analysis": {
+      "type": "object",
+      "properties": {
+        "imports": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Imported modules/packages"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "External dependencies"
+        },
+        "functions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Defined function names"
+        },
+        "classes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Defined class names"
+        },
+        "patterns": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Design patterns used"
+        },
+        "technologies": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Technologies/frameworks used"
+        }
+      }
+    },
+    "related": {
+      "type": "object",
+      "properties": {
+        "concepts": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Related concepts from glossary"
+        },
+        "other_examples": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "IDs of related code examples"
+        },
+        "guides": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "IDs of related guides"
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Searchable tags"
+    }
+  }
+}

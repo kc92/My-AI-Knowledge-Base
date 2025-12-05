@@ -1,0 +1,89 @@
+{
+  "id": "34-retrieval-rag",
+  "name": "34. Retrieval (RAG): Parse, Chunk, Embed, Rerank",
+  "category": "agentic_pattern",
+  "pattern_type": "optimization",
+  "complexity": "high",
+  "portability": "conditional",
+  "tldr": "Index documents by parsing, chunking, and creating searchable embeddings. When a query comes in, retrieve the most relevant chunks, and rerank them to provide grounded, cited responses.",
+  "decision_criteria": {
+    "when_to_use": [
+      "Whenever an AI system needs to access and utilize external, up-to-date, or proprietary knowledge that wasn't part of its initial training data.",
+      "To provide answers grounded in specific documents or data sources, reducing hallucination.",
+      "For knowledge-intensive tasks requiring accurate and attributable information."
+    ],
+    "use_cases": [
+      "Document knowledge bases (small or large scale)",
+      "Enterprise search systems",
+      "Customer support chatbots (accessing product manuals, FAQs)",
+      "Research assistance (citing academic papers, reports)",
+      "Documentation systems"
+    ],
+    "best_for": [
+      "research",
+      "customer service"
+    ],
+    "pros": [
+      "**Accuracy:** Provides more accurate answers by drawing from specific, verifiable sources.",
+      "**Reduced Hallucination:** Minimizes the AI's tendency to generate factually incorrect information.",
+      "**Scalability:** Easily update and expand the knowledge base without retraining the entire LLM.",
+      "**Citations/Attribution:** Can provide sources for generated information, increasing trustworthiness.",
+      "**Cost-Effective:** Often more cost-effective than fine-tuning for knowledge updates."
+    ],
+    "cons": [
+      "**Infrastructure Maintenance:** Requires building and maintaining the RAG pipeline (parsing, chunking, embedding, vector database).",
+      "**Chunking Strategy Complexity:** Choosing the optimal chunking method (fixed size, semantic, context-aware) can be challenging.",
+      "**Retrieval Relevance:** Ensuring the retrieved chunks are truly relevant to the query, especially for complex questions.",
+      "**Reranking Optimization:** Optimizing reranking to get the best matches requires careful tuning.",
+      "**Cost:** While more efficient than fine-tuning for knowledge, maintaining the vector database and running retrievals still incurs costs.",
+      "**Top K Management:** Providing too many (or too few) matches to the LLM can lead to confusion or missed context."
+    ],
+    "anti_patterns": []
+  },
+  "detection_signature": {
+    "imports": [
+      "vector_store",
+      "embeddings",
+      "retriever",
+      "chroma",
+      "pinecone"
+    ],
+    "class_patterns": [
+      "class\\s+\\w+Retriever"
+    ],
+    "function_patterns": [],
+    "architectural_markers": [
+      "VectorStore",
+      "Retriever",
+      "embed_documents"
+    ],
+    "config_markers": {}
+  },
+  "implementation_steps": [
+    {
+      "step_number": 1,
+      "title": "Set up routing/optimization logic",
+      "description": "Implement decision logic for optimization",
+      "code_snippet": null,
+      "framework_specific": false
+    },
+    {
+      "step_number": 2,
+      "title": "Configure handlers",
+      "description": "Set up specialized handlers for different paths",
+      "code_snippet": null,
+      "framework_specific": false
+    }
+  ],
+  "customization_points": [],
+  "langchain_template": "",
+  "langgraph_template": "",
+  "pydantic_ai_template": "",
+  "crewai_template": "",
+  "setup_requirements": [
+    "sentence-transformers",
+    "chromadb"
+  ],
+  "integration_notes": "",
+  "testing_guidance": ""
+}

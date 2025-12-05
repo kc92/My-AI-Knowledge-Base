@@ -1,0 +1,445 @@
+# AI Agent Framework Ontology
+# Defines the semantic vocabulary for knowledge graph and JSON-LD
+
+namespace: "https://workflow.dev/ontology#"
+prefix: "wf"
+
+# Import external ontologies
+imports:
+  - prefix: "schema"
+    namespace: "https://schema.org/"
+  - prefix: "dcterms"
+    namespace: "http://purl.org/dc/terms/"
+  - prefix: "skos"
+    namespace: "http://www.w3.org/2004/02/skos/core#"
+
+# Class definitions
+classes:
+  Guide:
+    label: "Framework Guide"
+    description: "A documentation guide in the AI Agent Development Framework"
+    parent: "schema:TechArticle"
+    properties:
+      - id
+      - title
+      - category
+      - difficulty
+      - wordCount
+      - estimatedReadTime
+    constraints:
+      required:
+        - id
+        - title
+
+  Section:
+    label: "Document Section"
+    description: "A section within a guide"
+    parent: "schema:Article"
+    properties:
+      - heading
+      - level
+      - content
+      - wordCount
+
+  Concept:
+    label: "Framework Concept"
+    description: "A key concept or term used in the framework"
+    parent: "skos:Concept"
+    properties:
+      - name
+      - definition
+      - aliases
+      - examples
+
+  Pattern:
+    label: "Design Pattern"
+    description: "A design or implementation pattern"
+    parent: "schema:HowTo"
+    properties:
+      - name
+      - problem
+      - solution
+      - consequences
+      - applicability
+
+  CodeExample:
+    label: "Code Example"
+    description: "A code example demonstrating a concept or pattern"
+    parent: "schema:SoftwareSourceCode"
+    properties:
+      - language
+      - purpose
+      - code
+      - isComplete
+      - dependencies
+
+  Tool:
+    label: "Tool/Technology"
+    description: "A technology, framework, or tool referenced in the guides"
+    parent: "schema:SoftwareApplication"
+    properties:
+      - name
+      - category
+      - url
+      - description
+
+  Technology:
+    label: "Technology"
+    description: "A broader technology category"
+    parent: "schema:Thing"
+    properties:
+      - name
+      - category
+      - description
+
+  BestPractice:
+    label: "Best Practice"
+    description: "A recommended best practice"
+    parent: "schema:Recommendation"
+    properties:
+      - title
+      - description
+      - rationale
+      - examples
+
+  AntiPattern:
+    label: "Anti-Pattern"
+    description: "A pattern to avoid"
+    parent: "schema:Thing"
+    properties:
+      - title
+      - description
+      - consequences
+      - alternatives
+
+  Metric:
+    label: "Evaluation Metric"
+    description: "A metric for evaluating AI systems"
+    parent: "schema:QuantitativeValue"
+    properties:
+      - name
+      - description
+      - formula
+      - range
+
+  Term:
+    label: "Glossary Term"
+    description: "A term defined in the glossary"
+    parent: "skos:Concept"
+    properties:
+      - term
+      - definition
+      - relatedTerms
+
+# Property definitions
+properties:
+  # Common properties
+  id:
+    type: "string"
+    description: "Unique identifier"
+    mapping: "dcterms:identifier"
+
+  title:
+    type: "string"
+    description: "Human-readable title"
+    mapping: "dcterms:title"
+
+  name:
+    type: "string"
+    description: "Name of the entity"
+    mapping: "schema:name"
+
+  description:
+    type: "string"
+    description: "Detailed description"
+    mapping: "dcterms:description"
+
+  definition:
+    type: "string"
+    description: "Formal definition"
+    mapping: "skos:definition"
+
+  # Guide-specific properties
+  category:
+    type: "string"
+    description: "Guide category"
+    enum:
+      - foundation
+      - implementation
+      - reference
+      - example
+      - summary
+
+  difficulty:
+    type: "string"
+    description: "Technical difficulty level"
+    enum:
+      - beginner
+      - intermediate
+      - advanced
+
+  wordCount:
+    type: "integer"
+    description: "Word count"
+    mapping: "schema:wordCount"
+
+  estimatedReadTime:
+    type: "string"
+    description: "Estimated reading time"
+    mapping: "schema:timeRequired"
+
+  # Section properties
+  heading:
+    type: "string"
+    description: "Section heading"
+
+  level:
+    type: "integer"
+    description: "Heading level (1-6)"
+    minimum: 1
+    maximum: 6
+
+  content:
+    type: "string"
+    description: "Text content"
+    mapping: "schema:text"
+
+  # Code properties
+  language:
+    type: "string"
+    description: "Programming language"
+    mapping: "schema:programmingLanguage"
+
+  code:
+    type: "string"
+    description: "Source code"
+    mapping: "schema:text"
+
+  purpose:
+    type: "string"
+    description: "Purpose of the code"
+
+  isComplete:
+    type: "boolean"
+    description: "Whether code is complete/runnable"
+
+  dependencies:
+    type: "array"
+    items: "string"
+    description: "External dependencies"
+    mapping: "schema:softwareRequirements"
+
+  # Pattern properties
+  problem:
+    type: "string"
+    description: "Problem the pattern solves"
+
+  solution:
+    type: "string"
+    description: "How the pattern solves the problem"
+
+  consequences:
+    type: "string"
+    description: "Trade-offs and consequences"
+
+  applicability:
+    type: "string"
+    description: "When to use this pattern"
+
+  # External reference properties
+  url:
+    type: "string"
+    format: "uri"
+    description: "External URL"
+    mapping: "schema:url"
+
+  aliases:
+    type: "array"
+    items: "string"
+    description: "Alternative names"
+    mapping: "skos:altLabel"
+
+  examples:
+    type: "array"
+    items: "string"
+    description: "Usage examples"
+    mapping: "skos:example"
+
+  rationale:
+    type: "string"
+    description: "Reasoning behind recommendation"
+
+  alternatives:
+    type: "array"
+    items: "string"
+    description: "Alternative approaches"
+
+# Relationship definitions
+relationships:
+  CONTAINS:
+    label: "Contains"
+    description: "Parent contains child element"
+    domain:
+      - Guide
+      - Section
+    range:
+      - Section
+      - CodeExample
+      - Pattern
+      - BestPractice
+      - AntiPattern
+    inverse: "CONTAINED_BY"
+
+  REFERENCES:
+    label: "References"
+    description: "Document references another document or concept"
+    domain:
+      - Guide
+      - Section
+    range:
+      - Guide
+      - Section
+      - Concept
+      - Tool
+    inverse: "REFERENCED_BY"
+
+  IMPLEMENTS:
+    label: "Implements"
+    description: "Code implements a pattern or concept"
+    domain:
+      - CodeExample
+    range:
+      - Pattern
+      - Concept
+    inverse: "IMPLEMENTED_BY"
+
+  CONTRASTS:
+    label: "Contrasts With"
+    description: "Compared or contrasted with another approach"
+    domain:
+      - Pattern
+      - Concept
+      - Tool
+    range:
+      - Pattern
+      - Concept
+      - Tool
+    symmetric: true
+
+  REQUIRES:
+    label: "Requires"
+    description: "Prerequisite dependency"
+    domain:
+      - Guide
+      - Pattern
+      - CodeExample
+    range:
+      - Guide
+      - Pattern
+      - Concept
+      - Tool
+    inverse: "REQUIRED_BY"
+
+  USES:
+    label: "Uses"
+    description: "Uses a tool or technology"
+    domain:
+      - Pattern
+      - CodeExample
+      - Guide
+    range:
+      - Tool
+      - Technology
+    inverse: "USED_BY"
+
+  EXTENDS:
+    label: "Extends"
+    description: "Extends or builds upon"
+    domain:
+      - Pattern
+      - Concept
+    range:
+      - Pattern
+      - Concept
+    inverse: "EXTENDED_BY"
+
+  DEFINES:
+    label: "Defines"
+    description: "Provides the definition of"
+    domain:
+      - Guide
+      - Section
+    range:
+      - Concept
+      - Term
+      - Pattern
+    inverse: "DEFINED_BY"
+
+  DEMONSTRATES:
+    label: "Demonstrates"
+    description: "Demonstrates usage of"
+    domain:
+      - CodeExample
+    range:
+      - Pattern
+      - Concept
+      - Tool
+    inverse: "DEMONSTRATED_BY"
+
+  WARNS_AGAINST:
+    label: "Warns Against"
+    description: "Warns against using"
+    domain:
+      - Guide
+      - Section
+      - BestPractice
+    range:
+      - AntiPattern
+    inverse: "WARNED_AGAINST_BY"
+
+  RECOMMENDS:
+    label: "Recommends"
+    description: "Recommends using"
+    domain:
+      - Guide
+      - Section
+    range:
+      - Pattern
+      - Tool
+      - BestPractice
+    inverse: "RECOMMENDED_BY"
+
+  RELATED_TO:
+    label: "Related To"
+    description: "Generally related to"
+    domain:
+      - "*"  # Any type
+    range:
+      - "*"
+    symmetric: true
+
+# Inference rules
+inference:
+  - name: "transitive_requires"
+    description: "If A requires B and B requires C, then A requires C"
+    condition:
+      - "?a wf:REQUIRES ?b"
+      - "?b wf:REQUIRES ?c"
+    conclusion: "?a wf:REQUIRES ?c"
+
+  - name: "pattern_uses_tool"
+    description: "If a code example implements a pattern and uses a tool, the pattern uses the tool"
+    condition:
+      - "?code wf:IMPLEMENTS ?pattern"
+      - "?code wf:USES ?tool"
+    conclusion: "?pattern wf:USES ?tool"
+
+# JSON-LD context generation
+jsonld_context:
+  base: "https://workflow.dev/"
+  vocab: "https://workflow.dev/ontology#"
+  prefixes:
+    wf: "https://workflow.dev/ontology#"
+    schema: "https://schema.org/"
+    dcterms: "http://purl.org/dc/terms/"
+    skos: "http://www.w3.org/2004/02/skos/core#"

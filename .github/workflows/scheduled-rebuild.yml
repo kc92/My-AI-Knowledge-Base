@@ -1,0 +1,115 @@
+name: Scheduled Rebuild
+
+on:
+  schedule:
+    # Run weekly on Sundays at midnight UTC
+    - cron: '0 0 * * 0'
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[all]"
+
+      - name: Full rebuild with all phases
+        run: |
+          python -m build.build_all --all --provider mock
+
+      - name: Validate outputs
+        run: |
+          python -m build.cli validate
+
+      - name: Generate statistics report
+        run: |
+          echo "# Weekly Build Report" > build-report.md
+          echo "" >> build-report.md
+          echo "Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> build-report.md
+          echo "" >> build-report.md
+
+          python -c "
+          import json
+
+          # Load index
+          with open('ai-ready/json/index.json') as f:
+              index = json.load(f)
+
+          # Load chunks
+          with open('ai-ready/embeddings/chunks.json') as f:
+              chunks = json.load(f)
+
+          # Load entities
+          with open('ai-ready/graph/entities.json') as f:
+              entities = json.load(f)
+
+          # Load graph
+          with open('ai-ready/graph/knowledge-graph.json') as f:
+              graph = json.load(f)
+
+          print('## Documentation Statistics')
+          print()
+          print(f'- **Guides**: {index[\"metadata\"][\"guide_count\"]}')
+          print(f'- **Total Words**: {index[\"metadata\"].get(\"total_word_count\", \"N/A\"):,}')
+          print(f'- **Code Examples**: {index[\"metadata\"].get(\"total_code_examples\", \"N/A\")}')
+          print()
+          print('## RAG Statistics')
+          print()
+          print(f'- **Chunks**: {chunks[\"metadata\"][\"total_chunks\"]}')
+          print(f'- **Tokens**: {chunks[\"metadata\"][\"total_tokens\"]:,}')
+          print()
+          print('## Knowledge Graph')
+          print()
+          print(f'- **Nodes**: {graph[\"metadata\"].get(\"total_nodes\", len(graph.get(\"nodes\", {})))}')
+          print(f'- **Edges**: {graph[\"metadata\"].get(\"total_edges\", len(graph.get(\"edges\", [])))}')
+          print()
+          print('## Entities')
+          print()
+          print(f'- **Total**: {entities[\"statistics\"][\"total_entities\"]}')
+          print(f'- **Technologies**: {len(entities.get(\"by_type\", {}).get(\"technology\", []))}')
+          print(f'- **Concepts**: {len(entities.get(\"by_type\", {}).get(\"concept\", []))}')
+          print(f'- **Patterns**: {len(entities.get(\"by_type\", {}).get(\"pattern\", []))}')
+          " >> build-report.md
+
+      - name: Upload build report
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-report
+          path: build-report.md
+          retention-days: 90
+
+      - name: Upload full outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-ready-full
+          path: ai-ready/
+          retention-days: 30
+
+      - name: Create issue on failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: '🚨 Scheduled rebuild failed',
+              body: `The weekly scheduled rebuild failed.
+
+              **Workflow run**: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}
+
+              Please investigate and fix the issue.`,
+              labels: ['bug', 'build']
+            });

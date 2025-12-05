@@ -1,0 +1,104 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Note: build/ directory contains source code, not excluded
+
+# Virtual Environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.hypothesis/
+coverage.xml
+*.cover
+.cache
+nosetests.xml
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+*.env
+
+# Build outputs
+ai-ready/
+output/
+*.log
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+*.ipynb
+
+# Embeddings and vector databases
+*.faiss
+*.npy
+embeddings/
+vector_store/
+
+# Graph outputs
+*.html
+graph_output/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+temp/
+tmp/
+
+# OS specific
+Thumbs.db
+Desktop.ini
+
+# Project specific
+mcp-server.log
+*.sqlite
+*.db
+
+# Personal/Private (DO NOT COMMIT)
+secrets/
+private/
+.env*
+!.env.example
+!examples/env.example
+
+# AI-generated outputs (optional - comment out if you want to track these)
+# ai-ready/

@@ -1,0 +1,69 @@
+{
+  "id": "36-resource-aware-optimization",
+  "name": "36. Resource-Aware Optimization",
+  "category": "agentic_pattern",
+  "pattern_type": "optimization",
+  "complexity": "high",
+  "portability": "conditional",
+  "tldr": "Analyze task complexity and route it to appropriate resources. Simple tasks use cheaper, faster models; complex tasks use more powerful, but expensive, models, while staying within a defined budget.",
+  "decision_criteria": {
+    "when_to_use": [
+      "Cost-sensitive operations or high-volume processing where budget constraints are critical.",
+      "In very large systems where tracking and optimizing every dollar spent on inference is necessary.",
+      "When managing a diverse set of LLM models with varying capabilities and costs."
+    ],
+    "use_cases": [
+      "Enterprise-level platforms with significant AI inference costs.",
+      "Cloud service providers (e.g., routing user requests to different GPT models based on complexity).",
+      "Automated decision-making systems where cost-efficiency is paramount."
+    ],
+    "best_for": [
+      "that needs to balance service quality with operational budget",
+      "content generation"
+    ],
+    "pros": [
+      "**Cost Reduction:** Significantly lowers operational costs by efficiently allocating resources based on task needs.",
+      "**Performance Optimization:** Ensures complex tasks are handled by capable models, while simple tasks are processed quickly and cheaply.",
+      "**Flexibility:** Allows the system to adapt to budget changes or fluctuating resource availability."
+    ],
+    "cons": [
+      "**Complexity Increase:** Introduces additional layers of logic for task classification, routing, and resource monitoring.",
+      "**Tuning Challenges:** Difficult to accurately classify task complexity and determine the optimal model for each, requiring robust rubrics and testing.",
+      "**Edge Cases:** Handling ambiguous tasks or those that fall between complexity classifications can be problematic, potentially leading to incorrect routing.",
+      "**Monitoring Overhead:** Requires continuous monitoring of token counts, response times, API costs, and resource utilization.",
+      "**Potential for Goal Conflicts:** Balancing cost savings with performance and accuracy can be a delicate act."
+    ],
+    "anti_patterns": []
+  },
+  "detection_signature": {
+    "imports": [],
+    "class_patterns": [],
+    "function_patterns": [],
+    "architectural_markers": [],
+    "config_markers": {}
+  },
+  "implementation_steps": [
+    {
+      "step_number": 1,
+      "title": "Set up routing/optimization logic",
+      "description": "Implement decision logic for optimization",
+      "code_snippet": null,
+      "framework_specific": false
+    },
+    {
+      "step_number": 2,
+      "title": "Configure handlers",
+      "description": "Set up specialized handlers for different paths",
+      "code_snippet": null,
+      "framework_specific": false
+    }
+  ],
+  "customization_points": [],
+  "langchain_template": "",
+  "langgraph_template": "",
+  "pydantic_ai_template": "",
+  "crewai_template": "",
+  "setup_requirements": [],
+  "integration_notes": "",
+  "testing_guidance": ""
+}

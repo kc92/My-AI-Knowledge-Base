@@ -1,0 +1,55 @@
+{
+  "id": "25-reflection",
+  "name": "25. Reflection",
+  "category": "agentic_pattern",
+  "pattern_type": "architecture",
+  "complexity": "high",
+  "portability": "conditional",
+  "tldr": "Generate a first draft, have a critic review it against quality standards, then revise and improve based on feedback. Repeat until quality standards are met.",
+  "decision_criteria": {
+    "when_to_use": [
+      "When strict quality control is required.",
+      "For complex reasoning tasks where iterative refinement is beneficial.",
+      "For creative tasks where you want to leverage LLM creativity but ensure a polished, predictable result.",
+      "To continuously improve output quality over multiple iterations."
+    ],
+    "use_cases": [
+      "Content generation (marketing copy, articles, legal documents, academic writing)",
+      "Product descriptions (e.g., for e-commerce stores)",
+      "Code review and refinement",
+      "Design and creative processes"
+    ],
+    "best_for": [
+      "code review",
+      "content generation"
+    ],
+    "pros": [
+      "**Quality Focused:** Ensures outputs meet predefined quality standards.",
+      "**Iterative Improvement:** Allows for continuous refinement based on feedback.",
+      "**Reduced Hallucination:** By having a critic agent, it reduces the likelihood of unpredicted or chaotic results."
+    ],
+    "cons": [
+      "**Cost:** Multiple iterations and LLM inferences can be expensive.",
+      "**API Throttling:** Rapid, repeated requests can lead to API timeouts or rate limits.",
+      "**Max Count Requirement:** Needs a defined maximum number of retries to prevent endless loops.",
+      "**Error Propagation:** If the critic agent or rubric has flaws, it can lead to incorrect revisions or missed issues."
+    ],
+    "anti_patterns": []
+  },
+  "detection_signature": {
+    "imports": [],
+    "class_patterns": [],
+    "function_patterns": [],
+    "architectural_markers": [],
+    "config_markers": {}
+  },
+  "implementation_steps": [],
+  "customization_points": [],
+  "langchain_template": "",
+  "langgraph_template": "",
+  "pydantic_ai_template": "",
+  "crewai_template": "",
+  "setup_requirements": [],
+  "integration_notes": "",
+  "testing_guidance": ""
+}

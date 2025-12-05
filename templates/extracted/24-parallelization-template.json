@@ -1,0 +1,86 @@
+{
+  "id": "24-parallelization",
+  "name": "24. Parallelization",
+  "category": "agentic_pattern",
+  "pattern_type": "workflow",
+  "complexity": "high",
+  "portability": "conditional",
+  "tldr": "Split a large job into independent chunks that can be processed simultaneously by multiple agents (\"workers\"), then combine and merge the results.",
+  "decision_criteria": {
+    "when_to_use": [
+      "Large-scale data processing.",
+      "Time-sensitive operations requiring quick breakdown and distribution of work.",
+      "Tasks that can be naturally divided into independent subtasks."
+    ],
+    "use_cases": [
+      "Document processing",
+      "Data enrichment",
+      "Research automation",
+      "Testing frameworks",
+      "Web scraping (e.g., crawling different pages simultaneously)"
+    ],
+    "best_for": [
+      "document processing",
+      "research"
+    ],
+    "pros": [
+      "**Specialization:** Allows individual workers to focus on specific subtasks.",
+      "**Scalability:** Easily add more workers/resources to handle larger loads without venture capital funding.",
+      "**Efficiency:** Processes tasks concurrently, reducing overall completion time."
+    ],
+    "cons": [
+      "**Complexity:** Adding more workers increases system complexity, coordination, and potential for \"HR\" equivalent agent management.",
+      "**Unifying Outputs:** Difficult to equate or equalize parameters and variables when merging results from diverse workers.",
+      "**Worker Failure:** Each worker needs robust retry mechanisms for its specific task, and overall process needs to handle individual worker failures."
+    ],
+    "anti_patterns": []
+  },
+  "detection_signature": {
+    "imports": [
+      "langchain",
+      "langgraph",
+      "chain"
+    ],
+    "class_patterns": [],
+    "function_patterns": [
+      "def\\s+\\w+_chain\\(",
+      "\\.chain\\("
+    ],
+    "architectural_markers": [
+      "SequentialChain",
+      "SimpleSequentialChain"
+    ],
+    "config_markers": {}
+  },
+  "implementation_steps": [
+    {
+      "step_number": 1,
+      "title": "Define workflow steps",
+      "description": "Break down the task into sequential steps",
+      "code_snippet": null,
+      "framework_specific": false
+    },
+    {
+      "step_number": 2,
+      "title": "Implement step execution",
+      "description": "Create execution logic for each step",
+      "code_snippet": null,
+      "framework_specific": false
+    },
+    {
+      "step_number": 3,
+      "title": "Add validation and error handling",
+      "description": "Validate outputs and handle failures",
+      "code_snippet": null,
+      "framework_specific": false
+    }
+  ],
+  "customization_points": [],
+  "langchain_template": "",
+  "langgraph_template": "",
+  "pydantic_ai_template": "",
+  "crewai_template": "",
+  "setup_requirements": [],
+  "integration_notes": "",
+  "testing_guidance": ""
+}

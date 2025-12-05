@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workflow.dev/schemas/frontmatter.schema.json",
+  "title": "Document Frontmatter Schema",
+  "description": "Schema for YAML frontmatter metadata in markdown documentation files",
+  "type": "object",
+  "required": ["id", "title", "category"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the document",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable title of the document"
+    },
+    "category": {
+      "type": "string",
+      "description": "Document category classification",
+      "enum": [
+        "agentic_pattern",
+        "comprehensive_guide",
+        "tool_specific",
+        "meta_analysis",
+        "project_implementation",
+        "general"
+      ]
+    },
+    "pattern_type": {
+      "type": "string",
+      "description": "Type of pattern (if category is agentic_pattern)",
+      "enum": [
+        "workflow",
+        "architecture",
+        "integration",
+        "optimization",
+        "safety",
+        null
+      ]
+    },
+    "portability": {
+      "type": "string",
+      "description": "Level of portability across projects",
+      "enum": [
+        "universal",
+        "framework_specific",
+        "project_specific",
+        "conditional"
+      ],
+      "default": "universal"
+    },
+    "applicability": {
+      "type": "object",
+      "description": "Where and how this pattern/guide applies",
+      "properties": {
+        "project_types": {
+          "type": "array",
+          "description": "Types of projects this applies to",
+          "items": {
+            "type": "string",
+            "enum": [
+              "agent",
+              "rag",
+              "chatbot",
+              "automation",
+              "analysis",
+              "general"
+            ]
+          }
+        },
+        "tech_stack": {
+          "type": "array",
+          "description": "Technologies referenced or required",
+          "items": {
+            "type": "string"
+          }
+        },
+        "maturity_level": {
+          "type": "string",
+          "description": "Recommended experience level",
+          "enum": ["beginner", "intermediate", "advanced"],
+          "default": "intermediate"
+        },
+        "use_cases": {
+          "type": "array",
+          "description": "Specific use cases or applications",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "reusability": {
+      "type": "object",
+      "description": "How reusable this pattern/guide is",
+      "properties": {
+        "universal": {
+          "type": "boolean",
+          "description": "Whether this applies universally without modification",
+          "default": false
+        },
+        "conditional": {
+          "type": "array",
+          "description": "Conditions under which this applies",
+          "items": {
+            "type": "string"
+          }
+        },
+        "customization_points": {
+          "type": "array",
+          "description": "Points where customization is needed",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "implementation_complexity": {
+      "type": "string",
+      "description": "Complexity of implementing this pattern/guide",
+      "enum": ["low", "medium", "high"],
+      "default": "medium"
+    },
+    "best_for": {
+      "type": "array",
+      "description": "What this is best suited for",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 5
+    },
+    "dependencies": {
+      "type": "array",
+      "description": "Document IDs that this depends on",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      }
+    },
+    "related_patterns": {
+      "type": "array",
+      "description": "Related pattern/document IDs",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10
+    },
+    "anti_patterns": {
+      "type": "array",
+      "description": "Anti-patterns or what not to do",
+      "items": {
+        "type": "string"
+      }
+    },
+    "code_template_id": {
+      "type": ["string", "null"],
+      "description": "ID of associated code template (for patterns)",
+      "pattern": "^[a-z0-9-]+-template$"
+    },
+    "decision_framework": {
+      "type": ["string", "null"],
+      "description": "Associated decision framework ID"
+    },
+    "tags": {
+      "type": "array",
+      "description": "Searchable tags for this document",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 15
+    },
+    "last_updated": {
+      "type": "string",
+      "description": "ISO 8601 timestamp of last update",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "id": "prompt-chaining",
+      "title": "Prompt Chaining",
+      "category": "agentic_pattern",
+      "pattern_type": "workflow",
+      "portability": "universal",
+      "applicability": {
+        "project_types": ["agent", "automation", "analysis"],
+        "tech_stack": ["python", "langchain", "langgraph"],
+        "maturity_level": "beginner",
+        "use_cases": ["document processing", "data transformation"]
+      },
+      "reusability": {
+        "universal": true,
+        "conditional": [],
+        "customization_points": ["validation logic", "error handling"]
+      },
+      "implementation_complexity": "low",
+      "best_for": ["multi-step tasks", "data pipelines"],
+      "dependencies": [],
+      "related_patterns": ["routing", "parallelization"],
+      "anti_patterns": ["context explosion", "error propagation"],
+      "code_template_id": "prompt-chaining-template",
+      "decision_framework": null,
+      "tags": ["agentic_pattern", "workflow", "llm", "prompt"],
+      "last_updated": "2025-12-04T12:00:00Z"
+    }
+  ]
+}

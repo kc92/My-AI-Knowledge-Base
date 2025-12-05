@@ -1,0 +1,81 @@
+# Reliability Best Practices Checklist
+checklist_id: "reliability"
+checklist_name: "Reliability & Error Handling"
+category: "reliability"
+
+checks:
+  - id: "retry-logic"
+    name: "Retry Logic with Exponential Backoff"
+    description: "Retry failed operations with exponential backoff"
+    severity: "high"
+    auto_fixable: true
+    detection:
+      patterns:
+        - "retry"
+        - "backoff"
+        - "tenacity"
+        - "@retry"
+    fix_suggestion: "Add retry decorator with exponential backoff (use tenacity library)"
+    reference: "32-exception-handling-recovery.md"
+
+  - id: "error-handling"
+    name: "Comprehensive Error Handling"
+    description: "Proper try-catch blocks for error handling"
+    severity: "high"
+    auto_fixable: false
+    detection:
+      patterns:
+        - "try:.*except"
+        - "catch"
+    fix_suggestion: "Add try-except blocks around risky operations"
+    reference: "32-exception-handling-recovery.md"
+
+  - id: "timeout-configuration"
+    name: "Timeout Configuration"
+    description: "Timeouts configured for external calls"
+    severity: "medium"
+    auto_fixable: true
+    detection:
+      patterns:
+        - "timeout\\s*="
+        - "max_retries"
+    fix_suggestion: "Add timeout parameters to prevent hanging"
+    reference: "Production_Operations_Guide.md"
+
+  - id: "circuit-breaker"
+    name: "Circuit Breaker Pattern"
+    description: "Circuit breaker for failing dependencies"
+    severity: "medium"
+    auto_fixable: true
+    detection:
+      patterns:
+        - "circuit.*breaker"
+        - "CircuitBreaker"
+    fix_suggestion: "Implement circuit breaker for external dependencies"
+    reference: "32-exception-handling-recovery.md"
+
+  - id: "graceful-degradation"
+    name: "Graceful Degradation"
+    description: "System degrades gracefully when components fail"
+    severity: "medium"
+    auto_fixable: false
+    detection:
+      patterns:
+        - "fallback"
+        - "default.*response"
+    fix_suggestion: "Add fallback mechanisms for failures"
+    reference: "32-exception-handling-recovery.md"
+
+  - id: "health-checks"
+    name: "Health Check Endpoints"
+    description: "Health check endpoints for monitoring"
+    severity: "high"
+    auto_fixable: true
+    detection:
+      patterns:
+        - "/health"
+        - "/readiness"
+        - "/liveness"
+        - "health.*check"
+    fix_suggestion: "Add /health and /readiness endpoints"
+    reference: "Production_Operations_Guide.md"

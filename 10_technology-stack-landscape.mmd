@@ -1,0 +1,47 @@
+graph TD
+    subgraph "Technology Stack Landscape (November 2025)"
+        direction TB
+
+        subgraph "Frontier LLMs"
+            F1("Claude 4.5 Sonnet (1M context, 74.5% SWE-bench)")
+            F2("Claude Opus 4.1")
+            F3("GPT-5/5.1 (400K context)")
+            F4("Gemini 2.5/3 (86.4 GPQA)")
+            F5("Grok 4.1")
+            classDef frontier fill:#e3f2fd,stroke:#42a5f5,stroke-width:2px;
+            class F1,F2,F3,F4,F5 frontier;
+        end
+
+        subgraph "Open Source LLMs"
+            O1("DeepSeek-R1 (reasoning)")
+            O2("Qwen 2.5/3 (1M context)")
+            O3("Llama 4 Scout/Maverick (10M context)")
+            O4("Mistral Small 3 (24B SOTA)")
+            classDef openSource fill:#e8f5e9,stroke:#66bb6a,stroke-width:2px;
+            class O1,O2,O3,O4 openSource;
+        end
+
+        subgraph "Agent Frameworks"
+            A1("<b>Pydantic AI (recommended)</b>")
+            A2("LangGraph (63% market share)")
+            A3("CrewAI")
+            A4("Google ADK")
+            A5("OpenAI Agents SDK")
+            A6("NVIDIA NeMo")
+            classDef agentFramework fill:#fff3e0,stroke:#ffa726,stroke-width:2px;
+            class A1,A2,A3,A4,A5,A6 agentFramework;
+        end
+
+        subgraph "Infrastructure"
+            I1("Docker, Ollama, Open WebUI")
+            I2("PostgreSQL, Qdrant, Neo4j")
+            classDef infrastructure fill:#f3e5f5,stroke:#ab47bc,stroke-width:2px;
+            class I1,I2 infrastructure;
+        end
+
+        subgraph "Evaluation"
+            E1("DeepEval, Arize Phoenix, Langfuse, LangSmith")
+            classDef evaluation fill:#ffebee,stroke:#ef5350,stroke-width:2px;
+            class E1 evaluation;
+        end
+    end

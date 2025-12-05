@@ -1,0 +1,53 @@
+# Pattern Detection Signature for Routing
+pattern_id: "23-routing"
+pattern_name: "Routing"
+
+detection_rules:
+  imports:
+    - "langchain.chains.router"
+    - "MultiPromptChain"
+    - "LLMRouterChain"
+    - "RouterOutputParser"
+
+  class_patterns:
+    - regex: "class\\s+\\w*Router\\w*"
+      description: "Classes with 'Router' in the name"
+    - regex: "class\\s+\\w*Dispatcher\\w*"
+      description: "Classes with 'Dispatcher' in the name"
+
+  function_patterns:
+    - regex: "def\\s+route\\("
+      description: "Route function"
+    - regex: "def\\s+classify\\("
+      description: "Classification function for routing"
+    - regex: "def\\s+dispatch\\("
+      description: "Dispatch function"
+
+  architectural_markers:
+    - pattern: "if.*category.*elif.*category"
+      description: "Category-based routing logic"
+    - pattern: "destination_chains"
+      description: "Destination chains dictionary"
+    - pattern: "route_to_\\w+"
+      description: "Route-to pattern"
+
+  variable_patterns:
+    - regex: "router\\s*="
+      description: "Router variable"
+    - regex: "destinations?\\s*="
+      description: "Destinations variable"
+    - regex: "\\w+_handler\\s*="
+      description: "Handler variables"
+
+  config_markers:
+    - key: "routes"
+      description: "Routes configuration"
+    - key: "destinations"
+      description: "Destinations configuration"
+    - key: "routing_keys"
+      description: "Routing keys configuration"
+
+thresholds:
+  low_confidence: 2
+  medium_confidence: 4
+  high_confidence: 6

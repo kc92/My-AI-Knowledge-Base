@@ -1,0 +1,46 @@
+graph TD
+
+    subgraph P1["Pattern 1: Hierarchical - Best for complex task decomposition"]
+        direction TB
+        Manager_H[Manager Agent]
+        Manager_H --- Research[Research Agent]
+        Manager_H --- Analysis[Analysis Agent]
+        Manager_H --- Writing[Writing Agent]
+    end
+
+    subgraph P2["Pattern 2: Orchestrator-Worker - Best for distributing independent sub-tasks"]
+        direction TB
+        Orchestrator_OW[Orchestrator]
+        Orchestrator_OW --- WorkerA[Worker A]
+        Orchestrator_OW --- WorkerB[Worker B]
+        Orchestrator_OW --- WorkerC[Worker C]
+    end
+
+    subgraph P3["Pattern 3: Collaborative/Group Chat - Max 3 agents recommended"]
+        direction LR
+        ChatManager[Chat Manager]
+        AgentA_CC[Agent A]
+        AgentB_CC[Agent B]
+        AgentC_CC[Agent C]
+
+        ChatManager <--> AgentA_CC
+        ChatManager <--> AgentB_CC
+        ChatManager <--> AgentC_CC
+        AgentA_CC <--> AgentB_CC
+        AgentB_CC <--> AgentC_CC
+    end
+
+    subgraph P4["Pattern 4: Sequential/Pipeline - Best for ordered processing"]
+        direction LR
+        Input_Seq(Input) --> AgentA_Seq[Agent A] --> AgentB_Seq[Agent B] --> AgentC_Seq[Agent C] --> Output_Seq(Output)
+    end
+
+    classDef pattern1 fill:#e3f2fd,stroke:#42a5f5,stroke-width:2px
+    classDef pattern2 fill:#e8f5e9,stroke:#66bb6a,stroke-width:2px
+    classDef pattern3 fill:#fff3e0,stroke:#ffa726,stroke-width:2px
+    classDef pattern4 fill:#f3e5f5,stroke:#ab47bc,stroke-width:2px
+
+    class Manager_H,Research,Analysis,Writing pattern1
+    class Orchestrator_OW,WorkerA,WorkerB,WorkerC pattern2
+    class ChatManager,AgentA_CC,AgentB_CC,AgentC_CC pattern3
+    class Input_Seq,AgentA_Seq,AgentB_Seq,AgentC_Seq,Output_Seq pattern4

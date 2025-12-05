@@ -1,0 +1,70 @@
+graph TD
+    Start((Start)) --> Query_Classification{Query Classification?}
+
+    Query_Classification -- Simple --> Class_Simple[Simple Query]
+    Query_Classification -- Medium --> Class_Medium[Medium Query]
+    Query_Classification -- Complex --> Class_Complex[Complex Query]
+
+    Class_Simple --> Budget_Check_Simple{Budget Check?}
+    Class_Medium --> Budget_Check_Medium{Budget Check?}
+    Class_Complex --> Budget_Check_Complex{Budget Check?}
+
+    Budget_Check_Simple -- "Low/Medium" --> Latency_Simple_Low_Med{Latency Requirement?}
+    Budget_Check_Simple -- High --> Latency_Simple_High{Latency Requirement?}
+
+    Budget_Check_Medium -- "Low/Medium" --> Latency_Medium_Low_Med{Latency Requirement?}
+    Budget_Check_Medium -- High --> Latency_Medium_High{Latency Requirement?}
+
+    Budget_Check_Complex -- "Low/Medium" --> Latency_Complex_Low_Med{Latency Requirement?}
+    Budget_Check_Complex -- High --> Latency_Complex_High{Latency Requirement?}
+
+    subgraph "Routing Strategies"
+        Strategy_Threshold[Threshold-based:<br>Stronger model if low confidence]
+        Strategy_Cascade[Cascade:<br>Start cheap, escalate if needed]
+        Strategy_Semantic[Semantic:<br>Classify query type -> specialist]
+        Strategy_Preference[Preference-based:<br>User/cost optimization rules]
+    end
+
+    subgraph "Outcome: Route to Model"
+        Model_GPT5[GPT-5]
+        Model_Claude[Claude 4.5]
+        Model_Gemini[Gemini 2.5]
+        Model_Local["Local: Qwen/Llama/DeepSeek"]
+    end
+
+    subgraph "Key Statistics"
+        Statistics("<b>Cost Savings:</b><br>75-85% reduction possible with RouteLLM")
+    end
+
+    Latency_Simple_Low_Med -- "Real-time/Standard" --> Strategy_Cascade
+    Latency_Simple_Low_Med -- Batch --> Strategy_Preference
+    Latency_Simple_High -- Any --> Strategy_Threshold
+
+    Latency_Medium_Low_Med -- "Real-time/Standard" --> Strategy_Semantic
+    Latency_Medium_Low_Med -- Batch --> Strategy_Preference
+    Latency_Medium_High -- Any --> Strategy_Threshold
+
+    Latency_Complex_Low_Med -- "Real-time/Standard" --> Strategy_Semantic
+    Latency_Complex_Low_Med -- Batch --> Strategy_Preference
+    Latency_Complex_High -- Any --> Strategy_Threshold
+
+
+    Strategy_Cascade --> Model_Local
+    Strategy_Preference --> Model_Local
+    Strategy_Threshold --> Model_Claude
+    Strategy_Threshold --> Model_GPT5
+    Strategy_Semantic --> Model_Gemini
+    Strategy_Semantic --> Model_Claude
+
+
+    classDef decision fill:#fff3e0,stroke:#ffa726,stroke-width:2px,shape:diamond;
+    class Query_Classification,Budget_Check_Simple,Budget_Check_Medium,Budget_Check_Complex,Latency_Simple_Low_Med,Latency_Simple_High,Latency_Medium_Low_Med,Latency_Medium_High,Latency_Complex_Low_Med,Latency_Complex_High decision;
+
+    classDef process fill:#e3f2fd,stroke:#42a5f5,stroke-width:2px,rx:5px,ry:5px;
+    class Class_Simple,Class_Medium,Class_Complex,Strategy_Threshold,Strategy_Cascade,Strategy_Semantic,Strategy_Preference process;
+
+    classDef model fill:#e8f5e9,stroke:#66bb6a,stroke-width:2px,rx:5px,ry:5px;
+    class Model_GPT5,Model_Claude,Model_Gemini,Model_Local model;
+
+    classDef stats fill:#ffebee,stroke:#ef5350,stroke-width:2px;
+    class Statistics stats;

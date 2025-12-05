@@ -1,0 +1,85 @@
+{
+  "id": "27-planning",
+  "name": "27. Planning",
+  "category": "agentic_pattern",
+  "pattern_type": "workflow",
+  "complexity": "high",
+  "portability": "conditional",
+  "tldr": "Break down a big goal into a step-by-step plan with milestones, dependencies, and constraints. Assign agents and tools, then execute each step, tracking progress and adapting as needed.",
+  "decision_criteria": {
+    "when_to_use": [
+      "Goal-oriented workflows, especially with ambitious or complex goals.",
+      "Projects requiring a structured approach and task decomposition.",
+      "Scenarios where adaptability to new variables and environments is crucial."
+    ],
+    "use_cases": [
+      "Project management",
+      "Software development",
+      "Research projects",
+      "Strategic execution of complex tasks"
+    ],
+    "best_for": [
+      "research"
+    ],
+    "pros": [
+      "**Strategic Execution:** More clarity on what needs to be done, leading to efficient execution.",
+      "**Adaptability:** Workflow becomes more flexible to new variables and environments.",
+      "**Progress Tracking:** Enables monitoring of progress against milestones and clear checkpoints."
+    ],
+    "cons": [
+      "**Setup Complexity:** Requires significant effort to define goals, milestones, dependencies, and constraints.",
+      "**Coordination Overhead:** Coordinating multiple agents and their tools can be challenging.",
+      "**Fallback Mechanism:** Needs robust mechanisms for handling failures or unexpected outcomes (e.g., analyzing new information, escalating issues).",
+      "**Initial Time Investment:** More time spent planning initially can delay immediate execution."
+    ],
+    "anti_patterns": []
+  },
+  "detection_signature": {
+    "imports": [
+      "langchain",
+      "langgraph",
+      "chain"
+    ],
+    "class_patterns": [],
+    "function_patterns": [
+      "def\\s+\\w+_chain\\(",
+      "\\.chain\\("
+    ],
+    "architectural_markers": [
+      "SequentialChain",
+      "SimpleSequentialChain"
+    ],
+    "config_markers": {}
+  },
+  "implementation_steps": [
+    {
+      "step_number": 1,
+      "title": "Define workflow steps",
+      "description": "Break down the task into sequential steps",
+      "code_snippet": null,
+      "framework_specific": false
+    },
+    {
+      "step_number": 2,
+      "title": "Implement step execution",
+      "description": "Create execution logic for each step",
+      "code_snippet": null,
+      "framework_specific": false
+    },
+    {
+      "step_number": 3,
+      "title": "Add validation and error handling",
+      "description": "Validate outputs and handle failures",
+      "code_snippet": null,
+      "framework_specific": false
+    }
+  ],
+  "customization_points": [],
+  "langchain_template": "",
+  "langgraph_template": "",
+  "pydantic_ai_template": "",
+  "crewai_template": "",
+  "setup_requirements": [],
+  "integration_notes": "",
+  "testing_guidance": ""
+}

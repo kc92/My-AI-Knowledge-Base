@@ -1,0 +1,173 @@
+# Local AI Stack - Docker Compose
+# ================================
+# A complete local AI infrastructure following the framework's recommendations.
+#
+# Components:
+# - Ollama: Local LLM runtime
+# - Open WebUI: Chat interface
+# - N8N: Workflow automation
+# - PostgreSQL: Database for memory/storage
+# - Qdrant: Vector database for RAG
+# - SearXNG: Private web search
+# - Langfuse: LLM observability
+#
+# Usage:
+# 1. Copy env.example to .env and configure
+# 2. Run: docker-compose up -d
+# 3. Access services at their respective ports
+#
+# Hardware Requirements:
+# - Minimum 16GB RAM
+# - GPU with 8GB+ VRAM recommended for Ollama
+# - 50GB+ disk space
+
+version: '3.8'
+
+services:
+  # ===========================================================================
+  # CORE AI - Ollama (Local LLM Runtime)
+  # ===========================================================================
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_FLASH_ATTENTION=1
+      - OLLAMA_KV_CACHE_TYPE=q8_0
+      - OLLAMA_NUM_PARALLEL=2
+    # Uncomment for GPU support (NVIDIA)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  # ===========================================================================
+  # UI - Open WebUI (Chat Interface)
+  # ===========================================================================
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    restart: unless-stopped
+    ports:
+      - "3000:8080"
+    volumes:
+      - open_webui_data:/app/backend/data
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - WEBUI_AUTH=false  # Set to true for multi-user
+    depends_on:
+      - ollama
+
+  # ===========================================================================
+  # WORKFLOW - N8N (Automation Platform)
+  # ===========================================================================
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=${N8N_USER:-admin}
+      - N8N_BASIC_AUTH_PASSWORD=${N8N_PASSWORD:-changeme}
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - WEBHOOK_URL=http://localhost:5678/
+    depends_on:
+      - postgres
+
+  # ===========================================================================
+  # DATABASE - PostgreSQL (Persistent Storage)
+  # ===========================================================================
+  postgres:
+    image: postgres:15-alpine
+    container_name: postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-aistack}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-changeme}
+      - POSTGRES_DB=${POSTGRES_DB:-aistack}
+
+  # ===========================================================================
+  # VECTOR DB - Qdrant (RAG Storage)
+  # ===========================================================================
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  # ===========================================================================
+  # SEARCH - SearXNG (Private Web Search)
+  # ===========================================================================
+  # WARNING: Do not expose this service publicly
+  searxng:
+    image: searxng/searxng:latest
+    container_name: searxng
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"  # Localhost only for security
+    volumes:
+      - searxng_data:/etc/searxng
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8080
+
+  # ===========================================================================
+  # OBSERVABILITY - Langfuse (LLM Monitoring)
+  # ===========================================================================
+  langfuse:
+    image: langfuse/langfuse:latest
+    container_name: langfuse
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-aistack}:${POSTGRES_PASSWORD:-changeme}@postgres:5432/${POSTGRES_DB:-aistack}
+      - NEXTAUTH_SECRET=${LANGFUSE_SECRET:-your-secret-key-min-32-chars}
+      - NEXTAUTH_URL=http://localhost:3001
+      - SALT=${LANGFUSE_SALT:-your-salt-key-min-32-chars}
+    depends_on:
+      - postgres
+
+# =============================================================================
+# VOLUMES
+# =============================================================================
+volumes:
+  ollama_data:
+    driver: local
+  open_webui_data:
+    driver: local
+  n8n_data:
+    driver: local
+  postgres_data:
+    driver: local
+  qdrant_data:
+    driver: local
+  searxng_data:
+    driver: local
+
+# =============================================================================
+# NETWORKS (Optional - for isolation)
+# =============================================================================
+# networks:
+#   ai-network:
+#     driver: bridge

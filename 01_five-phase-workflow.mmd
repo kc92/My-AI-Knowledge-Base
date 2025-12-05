@@ -1,0 +1,55 @@
+graph TD
+    subgraph "Phase 1: Define & Plan"
+        direction LR
+        A1("Identify Opportunities<br>(Vertical AI Agents)") --> A2("Set Goals") --> A3("Map Workflow") --> A4("Identify Risks<br>- Malicious Use<br>- AI Racing Dynamics<br>- Organizational Risk<br>- Rogue AI") --> A5("Assemble Components")
+    end
+
+    subgraph "Phase 2: Develop & Refine (DIG Loop)"
+        direction LR
+        B1("Describe<br>(Have AI summarize data)") --> B2("Introspect<br>(Probe for insights)") --> B3("Build Component<br>(Context Engineering)") --> B4("Iterate & Reflect")
+    end
+
+    subgraph "Phase 3: Evaluate"
+        direction LR
+        C1("Define Evaluation Criteria<br>- Task Completion<br>- Planning Quality<br>- Tool Use<br>- Robustness<br>- Latency") --> C2("Execute Evals<br>(2x2 Matrix)") --> C3("Review & Mitigate")
+    end
+
+    subgraph "Phase 4: Deploy"
+        direction LR
+        D1("Package for Reusability") --> D2("Implement Access Controls") --> D3("Defense-in-Depth<br>- Execution Plane<br>- Data/Memory Plane<br>- Observability Plane")
+    end
+
+    subgraph "Phase 5: Monitor"
+        direction LR
+        E1("Continuous Monitoring") --> E2("Feedback Loop")
+    end
+
+    A5 --> B1
+    B4 --> C1
+    C3 --> D1
+    D1 --> E1
+    E2 --> A1
+
+    C3 -.-> B1;
+
+    style A1 fill:#e3f2fd,stroke:#42a5f5
+    style A2 fill:#e3f2fd,stroke:#42a5f5
+    style A3 fill:#e3f2fd,stroke:#42a5f5
+    style A4 fill:#e3f2fd,stroke:#42a5f5
+    style A5 fill:#e3f2fd,stroke:#42a5f5
+
+    style B1 fill:#e8f5e9,stroke:#66bb6a
+    style B2 fill:#e8f5e9,stroke:#66bb6a
+    style B3 fill:#e8f5e9,stroke:#66bb6a
+    style B4 fill:#e8f5e9,stroke:#66bb6a
+
+    style C1 fill:#fff3e0,stroke:#ffa726
+    style C2 fill:#fff3e0,stroke:#ffa726
+    style C3 fill:#fff3e0,stroke:#ffa726
+
+    style D1 fill:#f3e5f5,stroke:#ab47bc
+    style D2 fill:#f3e5f5,stroke:#ab47bc
+    style D3 fill:#f3e5f5,stroke:#ab47bc
+
+    style E1 fill:#ffebee,stroke:#ef5350
+    style E2 fill:#ffebee,stroke:#ef5350

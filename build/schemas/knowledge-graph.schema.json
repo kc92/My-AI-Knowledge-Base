@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workflow.dev/schemas/knowledge-graph.schema.json",
+  "title": "Knowledge Graph Schema",
+  "description": "Schema for the framework knowledge graph",
+  "type": "object",
+  "required": ["metadata", "nodes", "edges"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["version", "generated_at"],
+      "properties": {
+        "version": {
+          "type": "string",
+          "description": "Graph schema version"
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Generation timestamp"
+        },
+        "source_version": {
+          "type": "string",
+          "description": "Framework version"
+        },
+        "node_count": {
+          "type": "integer",
+          "description": "Total number of nodes"
+        },
+        "edge_count": {
+          "type": "integer",
+          "description": "Total number of edges"
+        },
+        "statistics": {
+          "type": "object",
+          "properties": {
+            "nodes_by_type": {
+              "type": "object",
+              "additionalProperties": { "type": "integer" }
+            },
+            "edges_by_type": {
+              "type": "object",
+              "additionalProperties": { "type": "integer" }
+            }
+          }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/node" },
+      "description": "All nodes in the graph"
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/edge" },
+      "description": "All edges in the graph"
+    }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": ["id", "type", "label"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique node identifier"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "Guide",
+            "Section",
+            "Concept",
+            "Pattern",
+            "CodeExample",
+            "Tool",
+            "Technology",
+            "Term",
+            "BestPractice",
+            "AntiPattern",
+            "Metric"
+          ],
+          "description": "Node type from ontology"
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable label"
+        },
+        "properties": {
+          "type": "object",
+          "description": "Type-specific properties",
+          "properties": {
+            "description": { "type": "string" },
+            "source_file": { "type": "string" },
+            "category": { "type": "string" },
+            "difficulty": { "type": "string" },
+            "url": { "type": "string", "format": "uri" },
+            "definition": { "type": "string" },
+            "language": { "type": "string" },
+            "word_count": { "type": "integer" }
+          }
+        },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "created_at": { "type": "string", "format": "date-time" },
+            "source_line": { "type": "integer" },
+            "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["id", "source", "target", "type"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique edge identifier"
+        },
+        "source": {
+          "type": "string",
+          "description": "Source node ID"
+        },
+        "target": {
+          "type": "string",
+          "description": "Target node ID"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "CONTAINS",
+            "REFERENCES",
+            "IMPLEMENTS",
+            "CONTRASTS",
+            "REQUIRES",
+            "USES",
+            "EXTENDS",
+            "DEFINES",
+            "DEMONSTRATES",
+            "WARNS_AGAINST",
+            "RECOMMENDS",
+            "RELATED_TO"
+          ],
+          "description": "Relationship type from ontology"
+        },
+        "properties": {
+          "type": "object",
+          "properties": {
+            "context": { "type": "string" },
+            "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+            "bidirectional": { "type": "boolean" }
+          }
+        },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "created_at": { "type": "string", "format": "date-time" },
+            "extraction_method": {
+              "type": "string",
+              "enum": ["explicit_link", "semantic_analysis", "co_occurrence", "manual"]
+            },
+            "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        }
+      }
+    }
+  }
+}

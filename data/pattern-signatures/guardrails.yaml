@@ -1,0 +1,67 @@
+# Pattern Detection Signature for Guardrails & Safety
+pattern_id: "39-guardrails-safety"
+pattern_name: "Guardrails & Safety"
+
+detection_rules:
+  imports:
+    - "guardrails"
+    - "presidio_analyzer"
+    - "presidio_anonymizer"
+    - "langchain.callbacks.guardrails"
+
+  class_patterns:
+    - regex: "class\\s+\\w*Validator\\w*"
+      description: "Validator classes"
+    - regex: "class\\s+\\w*Guard\\w*"
+      description: "Guard classes"
+    - regex: "class\\s+\\w*Filter\\w*"
+      description: "Filter classes"
+
+  function_patterns:
+    - regex: "def\\s+validate_\\w+\\("
+      description: "Validation functions"
+    - regex: "def\\s+check_\\w+\\("
+      description: "Check functions"
+    - regex: "def\\s+detect_pii\\("
+      description: "PII detection function"
+    - regex: "def\\s+sanitize\\("
+      description: "Sanitization function"
+    - regex: "def\\s+filter_\\w+\\("
+      description: "Filter functions"
+
+  architectural_markers:
+    - pattern: "validate.*input|input.*validation"
+      description: "Input validation"
+    - pattern: "validate.*output|output.*validation"
+      description: "Output validation"
+    - pattern: "pii.*detect|detect.*pii"
+      description: "PII detection"
+    - pattern: "injection.*check|check.*injection"
+      description: "Injection attack checking"
+    - pattern: "content.*filter|filter.*content"
+      description: "Content filtering"
+
+  variable_patterns:
+    - regex: "validator\\s*="
+      description: "Validator variable"
+    - regex: "guard\\s*="
+      description: "Guard variable"
+    - regex: "analyzer\\s*="
+      description: "Analyzer variable (Presidio)"
+    - regex: "blocked_patterns?\\s*="
+      description: "Blocked patterns list"
+
+  config_markers:
+    - key: "validators"
+      description: "Validators configuration"
+    - key: "guardrails"
+      description: "Guardrails configuration"
+    - key: "safety_checks"
+      description: "Safety checks configuration"
+    - key: "pii_detection"
+      description: "PII detection configuration"
+
+thresholds:
+  low_confidence: 2
+  medium_confidence: 4
+  high_confidence: 6

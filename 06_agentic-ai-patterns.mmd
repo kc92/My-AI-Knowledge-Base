@@ -1,0 +1,40 @@
+graph TD
+    subgraph "Agentic AI Patterns"
+        direction TB
+
+        subgraph "Andrew Ng's 4 Design Patterns"
+            NG_Title[<b>Andrew Ng's Design Patterns</b>]
+            NG1("<b>Reflection</b><br><i>Complexity: ★★★☆☆</i><br><b>Use When:</b> Agent critiques own output to improve.")
+            NG2("<b>Tool Use</b><br><i>Complexity: ★★☆☆☆</i><br><b>Use When:</b> Agent needs to interact with external functions/APIs.")
+            NG3("<b>Planning</b><br><i>Complexity: ★★★★☆</i><br><b>Use When:</b> Agent breaks down tasks into sub-tasks and executes sequentially.")
+            NG4("<b>Multi-Agent</b><br><i>Complexity: ★★★★★</i><br><b>Use When:</b> Multiple agents collaborate to achieve a goal.")
+
+            NG_Title --> NG1
+            NG_Title --> NG2
+            NG_Title --> NG3
+            NG_Title --> NG4
+
+            classDef ngPattern fill:#e3f2fd,stroke:#42a5f5,stroke-width:2px,rx:5px,ry:5px;
+            class NG_Title text-align:center,fill:#ffffff,stroke:#ffffff,color:#000,font-size:16px,font-weight:bold;
+            class NG1,NG2,NG3,NG4 ngPattern;
+        end
+
+        subgraph "Anthropic's 5 Workflow Patterns"
+            AN_Title[<b>Anthropic's Workflow Patterns</b>]
+            AN1("<b>Prompt Chaining</b><br><i>Complexity: ★☆☆☆☆</i><br><b>Use When:</b> Sequential LLM calls for multi-step tasks.")
+            AN2("<b>Routing</b><br><i>Complexity: ★★★☆☆</i><br><b>Use When:</b> Classify query to route to a specialist agent/model.")
+            AN3("<b>Parallelization</b><br><i>Complexity: ★★★★☆</i><br><b>Use When:</b> Simultaneous independent tasks.")
+            AN4("<b>Orchestrator-Workers</b><br><i>Complexity: ★★★☆☆</i><br><b>Use When:</b> Central coordinator delegates tasks to workers.")
+            AN5("<b>Evaluator-Optimizer</b><br><i>Complexity: ★★★★★</i><br><b>Use When:</b> Iterative improvement loop for output refinement.")
+
+            AN_Title --> AN1
+            AN_Title --> AN2
+            AN_Title --> AN3
+            AN_Title --> AN4
+            AN_Title --> AN5
+
+            classDef anPattern fill:#e8f5e9,stroke:#66bb6a,stroke-width:2px,rx:5px,ry:5px;
+            class AN_Title text-align:center,fill:#ffffff,stroke:#ffffff,color:#000,font-size:16px,font-weight:bold;
+            class AN1,AN2,AN3,AN4,AN5 anPattern;
+        end
+    end

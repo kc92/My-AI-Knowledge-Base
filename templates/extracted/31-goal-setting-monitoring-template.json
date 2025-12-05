@@ -1,0 +1,72 @@
+{
+  "id": "31-goal-setting-monitoring",
+  "name": "31. Goal Setting & Monitoring",
+  "category": "agentic_pattern",
+  "pattern_type": "optimization",
+  "complexity": "high",
+  "portability": "conditional",
+  "tldr": "Define specific, measurable (SMART) goals, monitor metrics and KPIs against targets, and recalculate or adjust the plan when the system drifts off course.",
+  "decision_criteria": {
+    "when_to_use": [
+      "For complex projects requiring clear objectives and performance tracking.",
+      "In autonomous operations where agents need to self-regulate and course-correct.",
+      "For strategic execution of tasks with defined deadlines, resources, and budgets.",
+      "When a system needs to manage costs or optimize resource allocation."
+    ],
+    "use_cases": [
+      "Project management (e.g., automated project lead)",
+      "Software development lifecycle management",
+      "Research project oversight",
+      "Sales pipelines (sophisticated, automated management)",
+      "System optimization and cost management"
+    ],
+    "best_for": [
+      "research"
+    ],
+    "pros": [
+      "**Strategic Execution:** Ensures alignment with objectives and provides clarity on success metrics.",
+      "**Efficiency & Resource Optimization:** Aims to achieve goals with optimal use of time, money, and other resources.",
+      "**Adaptability:** Allows for dynamic adjustment of plans based on real-time performance and drift detection.",
+      "**Accountability:** Clear KPIs and metrics provide transparency on performance."
+    ],
+    "cons": [
+      "**Advanced Technique:** More complex to implement and manage effectively than simpler patterns.",
+      "**Goal Conflicts:** Potential for different agents or sub-goals to conflict with each other.",
+      "**Rigid Constraints:** Overly rigid constraints can hinder adaptability and problem-solving.",
+      "**Rubric Robustness:** The definitions of \"complex\" and \"simple\" for routing, as well as the entire monitoring rubric, must be extremely robust and iron-tight.",
+      "**Setup Overhead:** Defining SMART goals, KPIs, constraints, and quality gates requires significant upfront effort."
+    ],
+    "anti_patterns": []
+  },
+  "detection_signature": {
+    "imports": [],
+    "class_patterns": [],
+    "function_patterns": [],
+    "architectural_markers": [],
+    "config_markers": {}
+  },
+  "implementation_steps": [
+    {
+      "step_number": 1,
+      "title": "Set up routing/optimization logic",
+      "description": "Implement decision logic for optimization",
+      "code_snippet": null,
+      "framework_specific": false
+    },
+    {
+      "step_number": 2,
+      "title": "Configure handlers",
+      "description": "Set up specialized handlers for different paths",
+      "code_snippet": null,
+      "framework_specific": false
+    }
+  ],
+  "customization_points": [],
+  "langchain_template": "",
+  "langgraph_template": "",
+  "pydantic_ai_template": "",
+  "crewai_template": "",
+  "setup_requirements": [],
+  "integration_notes": "",
+  "testing_guidance": ""
+}

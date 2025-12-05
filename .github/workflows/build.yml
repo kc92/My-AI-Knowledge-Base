@@ -1,0 +1,144 @@
+name: Build AI-Ready Documentation
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - '*.md'
+      - 'build/**'
+      - '.github/workflows/build.yml'
+  pull_request:
+    branches: [main, master]
+    paths:
+      - '*.md'
+      - 'build/**'
+  workflow_dispatch:
+    inputs:
+      build_embeddings:
+        description: 'Build vector embeddings'
+        type: boolean
+        default: false
+      build_graph:
+        description: 'Build knowledge graph'
+        type: boolean
+        default: true
+      embedding_provider:
+        description: 'Embedding provider'
+        type: choice
+        options:
+          - mock
+          - local
+          - openai
+        default: mock
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+          # Install optional dependencies if needed
+          if [ "${{ inputs.build_embeddings }}" = "true" ] || [ "${{ inputs.embedding_provider }}" = "local" ]; then
+            pip install numpy faiss-cpu sentence-transformers
+          fi
+
+      - name: Lint code
+        run: |
+          pip install ruff
+          ruff check build/
+
+      - name: Run tests
+        run: |
+          pytest tests/ -v --tb=short
+
+      - name: Build documentation
+        run: |
+          BUILD_ARGS=""
+
+          if [ "${{ inputs.build_embeddings }}" = "true" ]; then
+            BUILD_ARGS="$BUILD_ARGS --embeddings --provider ${{ inputs.embedding_provider }}"
+          fi
+
+          if [ "${{ inputs.build_graph }}" = "true" ] || [ -z "${{ inputs.build_graph }}" ]; then
+            BUILD_ARGS="$BUILD_ARGS --graph"
+          fi
+
+          python -m build.build_all $BUILD_ARGS
+
+      - name: Validate outputs
+        run: |
+          python -m build.cli validate
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-ready-outputs
+          path: ai-ready/
+          retention-days: 30
+
+      - name: Generate build summary
+        run: |
+          echo "## Build Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Generated Outputs" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Directory | Files |" >> $GITHUB_STEP_SUMMARY
+          echo "|-----------|-------|" >> $GITHUB_STEP_SUMMARY
+          echo "| json/guides | $(ls ai-ready/json/guides/*.json 2>/dev/null | wc -l) |" >> $GITHUB_STEP_SUMMARY
+          echo "| yaml/guides | $(ls ai-ready/yaml/guides/*.yaml 2>/dev/null | wc -l) |" >> $GITHUB_STEP_SUMMARY
+          echo "| jsonld/guides | $(ls ai-ready/jsonld/guides/*.jsonld 2>/dev/null | wc -l) |" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Search Index" >> $GITHUB_STEP_SUMMARY
+          if [ -f "ai-ready/search/bm25-index.json" ]; then
+            echo "✅ BM25 index generated" >> $GITHUB_STEP_SUMMARY
+          fi
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Knowledge Graph" >> $GITHUB_STEP_SUMMARY
+          if [ -f "ai-ready/graph/knowledge-graph.json" ]; then
+            echo "✅ Knowledge graph generated" >> $GITHUB_STEP_SUMMARY
+          fi
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: ai-ready-outputs
+          path: ai-ready/
+
+      - name: Deploy to GitHub Pages (optional)
+        if: ${{ vars.DEPLOY_TO_PAGES == 'true' }}
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./ai-ready
+          destination_dir: ai-ready
+
+      - name: Create release (on tag)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            ai-ready/json/index.json
+            ai-ready/search/bm25-index.json
+            ai-ready/graph/knowledge-graph.json

@@ -1,0 +1,20 @@
+graph TD
+    subgraph "Prompt Structure Template"
+        direction TB
+
+        Role("<b>1. Role:</b><br><i>Example: You are an expert Python developer.</i>")
+        Task("<b>2. Task:</b><br><i>Example: Write a function to reverse a string.</i><br><code>&lt;task&gt;<br>&nbsp;&nbsp;&lt;step&gt;Define function signature.&lt;/step&gt;<br>&nbsp;&nbsp;&lt;step&gt;Implement reversal logic.&lt;/step&gt;<br>&lt;/task&gt;</code>")
+        Input("<b>3. Input:</b><br><i>Example: `text: string`</i>")
+        Output("<b>4. Output:</b><br><i>Example: `reversed_text: string`</i>")
+        Constraints("<b>5. Constraints:</b><br><i>Example: No external libraries. Max 50 lines.</i>")
+        Capabilities("<b>6. Capabilities & Reminders:</b><br><i>Example: Use `sys.stdout` for logging.</i>")
+
+        Role --> Task --> Input --> Output --> Constraints --> Capabilities
+    end
+
+    style Role fill:#e0f2f7,stroke:#26c6da,stroke-width:2px,rx:5px,ry:5px;
+    style Task fill:#e8f5e9,stroke:#66bb6a,stroke-width:2px,rx:5px,ry:5px;
+    style Input fill:#fffde7,stroke:#ffee58,stroke-width:2px,rx:5px,ry:5px;
+    style Output fill:#ffebee,stroke:#ef5350,stroke-width:2px,rx:5px,ry:5px;
+    style Constraints fill:#f3e5f5,stroke:#ab47bc,stroke-width:2px,rx:5px,ry:5px;
+    style Capabilities fill:#e3f2fd,stroke:#42a5f5,stroke-width:2px,rx:5px,ry:5px;

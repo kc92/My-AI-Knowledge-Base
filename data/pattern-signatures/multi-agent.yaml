@@ -1,0 +1,63 @@
+# Pattern Detection Signature for Multi-Agent Collaboration
+pattern_id: "28-multi-agent-collaboration"
+pattern_name: "Multi-Agent Collaboration"
+
+detection_rules:
+  imports:
+    - "autogen"
+    - "crewai"
+    - "Agent"
+    - "Task"
+    - "Crew"
+    - "langgraph.prebuilt"
+
+  class_patterns:
+    - regex: "class\\s+\\w*Agent\\w*"
+      description: "Agent classes"
+    - regex: "class\\s+\\w*Coordinator\\w*"
+      description: "Coordinator classes"
+    - regex: "class\\s+\\w*Manager\\w*"
+      description: "Manager classes"
+
+  function_patterns:
+    - regex: "def\\s+\\w*_agent\\("
+      description: "Agent creation functions"
+    - regex: "def\\s+coordinate\\("
+      description: "Coordination function"
+    - regex: "def\\s+delegate\\("
+      description: "Task delegation function"
+
+  architectural_markers:
+    - pattern: "agents?\\s*=\\s*\\[.*Agent.*Agent"
+      description: "Multiple agent instantiation"
+    - pattern: "agent1.*agent2"
+      description: "Multiple agents referenced"
+    - pattern: "shared_memory|shared_state"
+      description: "Shared memory between agents"
+    - pattern: "message_bus|event_bus"
+      description: "Inter-agent communication"
+
+  variable_patterns:
+    - regex: "agents?\\s*=\\s*\\["
+      description: "Agent list variable"
+    - regex: "\\w+_agent\\s*="
+      description: "Individual agent variables"
+    - regex: "crew\\s*="
+      description: "Crew variable (CrewAI)"
+    - regex: "coordinator\\s*="
+      description: "Coordinator variable"
+
+  config_markers:
+    - key: "agents"
+      description: "Agents configuration"
+    - key: "roles"
+      description: "Agent roles configuration"
+    - key: "tasks"
+      description: "Tasks configuration"
+    - key: "coordination"
+      description: "Coordination configuration"
+
+thresholds:
+  low_confidence: 3
+  medium_confidence: 5
+  high_confidence: 7

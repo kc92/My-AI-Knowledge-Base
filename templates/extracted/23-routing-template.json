@@ -1,0 +1,79 @@
+{
+  "id": "23-routing",
+  "name": "23. Routing",
+  "category": "agentic_pattern",
+  "pattern_type": "optimization",
+  "complexity": "medium",
+  "portability": "conditional",
+  "tldr": "Analyze incoming requests and send them to the appropriate specialist agent based on their needs. If unsure, ask clarifying questions.",
+  "decision_criteria": {
+    "when_to_use": [
+      "When handling requests across multiple domains (e.g., technical support, sales, accounting).",
+      "To distribute tasks to agents with specific specializations.",
+      "When certain tools should only be invoked by specific paths or departments.",
+      "To prevent agents from using tools they shouldn't or misfiring."
+    ],
+    "use_cases": [
+      "Customer service",
+      "Enterprise automations",
+      "Healthcare triage (e.g., voice agent routing to specific departments, booking, answering FAQs)"
+    ],
+    "best_for": [
+      "customer service"
+    ],
+    "pros": [
+      "**Specialization:** Directs tasks to agents best equipped to handle them.",
+      "**Scalability:** Efficiently handles a diverse range of requests.",
+      "**Efficiency:** Reduces misfires and ensures tasks are handled by the correct agent/tool."
+    ],
+    "cons": [
+      "**Wrong Path Routing:** Possibility of routing to the incorrect agent or department.",
+      "**Prompting Issues:** If the routing prompt isn't well-tested, it might misinterpret requests.",
+      "**Hallucination Risk:** LLM-generated confidence scores can be unreliable.",
+      "**Prone to Edge Cases:** Difficult to properly tag and route unusual or novel requests, potentially requiring human intervention."
+    ],
+    "anti_patterns": []
+  },
+  "detection_signature": {
+    "imports": [
+      "router",
+      "routing"
+    ],
+    "class_patterns": [
+      "class\\s+\\w+Router",
+      "class\\s+.*Router"
+    ],
+    "function_patterns": [
+      "def\\s+route\\("
+    ],
+    "architectural_markers": [
+      "Router",
+      "route_to"
+    ],
+    "config_markers": {}
+  },
+  "implementation_steps": [
+    {
+      "step_number": 1,
+      "title": "Set up routing/optimization logic",
+      "description": "Implement decision logic for optimization",
+      "code_snippet": null,
+      "framework_specific": false
+    },
+    {
+      "step_number": 2,
+      "title": "Configure handlers",
+      "description": "Set up specialized handlers for different paths",
+      "code_snippet": null,
+      "framework_specific": false
+    }
+  ],
+  "customization_points": [],
+  "langchain_template": "",
+  "langgraph_template": "",
+  "pydantic_ai_template": "",
+  "crewai_template": "",
+  "setup_requirements": [],
+  "integration_notes": "",
+  "testing_guidance": ""
+}

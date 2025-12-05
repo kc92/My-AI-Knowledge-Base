@@ -1,0 +1,87 @@
+{
+  "id": "22-prompt-chaining",
+  "name": "22. Prompt Chaining",
+  "category": "agentic_pattern",
+  "pattern_type": "workflow",
+  "complexity": "high",
+  "portability": "conditional",
+  "tldr": "Break a big task into smaller steps and run one after the other, with each step validating the output of the previous one.",
+  "decision_criteria": {
+    "when_to_use": [
+      "Complex multi-step processes",
+      "Data transformation (e.g., dirty, unstandardized data)",
+      "Pipelines mixing generative AI and non-generative AI (e.g., Python/JavaScript)"
+    ],
+    "use_cases": [
+      "Document processing",
+      "Data ETL (Extract, Transform, Load)",
+      "Code generation",
+      "Content creation"
+    ],
+    "best_for": [
+      "document processing",
+      "data transformation",
+      "research"
+    ],
+    "pros": [
+      "**Modular:** Easily swap parts of the chain without breaking the entire flow (assuming similar expected input/output).",
+      "**Validation:** Each step validates output, catching failures early.",
+      "**Traceability:** Logs artifacts to track exactly where issues occur."
+    ],
+    "cons": [
+      "**Context Explosion:** Carrying context across many steps can lead to large, expensive payloads, increasing hallucination likelihood.",
+      "**Error Propagation:** A mistake in an early step can be inherited by all subsequent steps.",
+      "**Slower:** Multiple points of inference (LLM interventions) mean increased processing time.",
+      "**Diminishing Returns:** Too many steps can lead to overthinking and hallucination."
+    ],
+    "anti_patterns": []
+  },
+  "detection_signature": {
+    "imports": [
+      "langchain",
+      "langgraph",
+      "chain"
+    ],
+    "class_patterns": [],
+    "function_patterns": [
+      "def\\s+\\w+_chain\\(",
+      "\\.chain\\("
+    ],
+    "architectural_markers": [
+      "SequentialChain",
+      "SimpleSequentialChain"
+    ],
+    "config_markers": {}
+  },
+  "implementation_steps": [
+    {
+      "step_number": 1,
+      "title": "Define workflow steps",
+      "description": "Break down the task into sequential steps",
+      "code_snippet": null,
+      "framework_specific": false
+    },
+    {
+      "step_number": 2,
+      "title": "Implement step execution",
+      "description": "Create execution logic for each step",
+      "code_snippet": null,
+      "framework_specific": false
+    },
+    {
+      "step_number": 3,
+      "title": "Add validation and error handling",
+      "description": "Validate outputs and handle failures",
+      "code_snippet": null,
+      "framework_specific": false
+    }
+  ],
+  "customization_points": [],
+  "langchain_template": "",
+  "langgraph_template": "",
+  "pydantic_ai_template": "",
+  "crewai_template": "",
+  "setup_requirements": [],
+  "integration_notes": "",
+  "testing_guidance": ""
+}

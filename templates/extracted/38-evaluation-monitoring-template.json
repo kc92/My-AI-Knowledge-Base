@@ -1,0 +1,71 @@
+{
+  "id": "38-evaluation-monitoring",
+  "name": "38. Evaluation & Monitoring",
+  "category": "agentic_pattern",
+  "pattern_type": "optimization",
+  "complexity": "high",
+  "portability": "conditional",
+  "tldr": "Establish quality gates and golden tests before deployment, and continuously monitor accuracy, performance, cost, and model drift in production to ensure sustained quality and detect degradation.",
+  "decision_criteria": {
+    "when_to_use": [
+      "For any production-grade AI system where sustained quality and reliability are non-negotiable.",
+      "In critical applications where model degradation (drift) or performance issues could have significant impact.",
+      "To ensure compliance with performance SLAs and quality standards."
+    ],
+    "use_cases": [
+      "Enterprise AI systems",
+      "SaaS platforms with AI features",
+      "Healthcare AI (e.g., diagnostic tools)",
+      "Financial industry AI (e.g., fraud detection)",
+      "Large-scale e-commerce recommendation engines"
+    ],
+    "best_for": [
+      "content generation"
+    ],
+    "pros": [
+      "**Reliability:** Ensures that the system maintains its performance and accuracy over time.",
+      "**Early Drift Detection:** Identifies model degradation or shifts in performance before they impact users significantly.",
+      "**Accountability:** Provides clear metrics for quality, performance, and cost, allowing for informed decision-making.",
+      "**Proactive Issue Resolution:** Alerts teams to potential problems, enabling timely investigation and remediation."
+    ],
+    "cons": [
+      "**Infrastructure & Complexity:** Requires robust infrastructure for continuous testing, monitoring, and data collection, adding significant complexity.",
+      "**Performance Impact:** The monitoring itself can introduce overhead and impact the system's performance, especially at scale.",
+      "**Alert Fatigue:** Poorly configured alerts can lead to an overwhelming number of notifications, causing teams to ignore critical warnings.",
+      "**Maintenance Overhead:** Golden test sets and evaluation criteria need to be periodically updated and maintained.",
+      "**Resource Intensive:** Implementing and operating such a comprehensive system requires substantial engineering resources."
+    ],
+    "anti_patterns": []
+  },
+  "detection_signature": {
+    "imports": [],
+    "class_patterns": [],
+    "function_patterns": [],
+    "architectural_markers": [],
+    "config_markers": {}
+  },
+  "implementation_steps": [
+    {
+      "step_number": 1,
+      "title": "Set up routing/optimization logic",
+      "description": "Implement decision logic for optimization",
+      "code_snippet": null,
+      "framework_specific": false
+    },
+    {
+      "step_number": 2,
+      "title": "Configure handlers",
+      "description": "Set up specialized handlers for different paths",
+      "code_snippet": null,
+      "framework_specific": false
+    }
+  ],
+  "customization_points": [],
+  "langchain_template": "",
+  "langgraph_template": "",
+  "pydantic_ai_template": "",
+  "crewai_template": "",
+  "setup_requirements": [],
+  "integration_notes": "",
+  "testing_guidance": ""
+}

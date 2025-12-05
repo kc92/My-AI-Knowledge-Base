@@ -1,0 +1,87 @@
+{
+  "id": "37-reasoning-techniques",
+  "name": "37. Reasoning Techniques",
+  "category": "meta_analysis",
+  "pattern_type": "workflow",
+  "complexity": "high",
+  "portability": "conditional",
+  "tldr": "Choose the right LLM reasoning method for the problem (e.g., Chain of Thought for sequential logic, Tree of Thought for exploring multiple paths, Self-Consistency for multiple solutions, Debate for adversarial analysis) and combine them as needed.",
+  "decision_criteria": {
+    "when_to_use": [
+      "For very complex problems that require advanced cognitive processes from LLMs.",
+      "When a standard, direct prompt yields unsatisfactory or incomplete results.",
+      "In scenarios requiring exploration of multiple hypotheses or deeper logical steps."
+    ],
+    "use_cases": [
+      "Mathematical reasoning and problem-solving.",
+      "Strategic planning at scale (if truly necessary and justified).",
+      "Legal analysis (e.g., exploring various interpretations of law).",
+      "Medical diagnosis (e.g., considering multiple diagnostic pathways).",
+      "Complex scientific research and discovery."
+    ],
+    "best_for": [
+      "research"
+    ],
+    "pros": [
+      "**Exhaustive & Robust:** Enables more thorough exploration of problem space and robust solution generation.",
+      "**Improved Accuracy:** Can lead to more accurate and nuanced solutions for complex tasks compared to single-shot prompting.",
+      "**Enhanced Creativity:** Techniques like Tree of Thought can foster more creative and diverse solution paths."
+    ],
+    "cons": [
+      "**High Token Consumption:** Multiple inferences, re-prompts, and path explorations lead to significantly higher token usage and cost.",
+      "**Increased Complexity:** Implementing and managing these techniques adds considerable complexity to the workflow.",
+      "**Latency Explosion:** The iterative nature of some techniques (e.g., multiple branches, debates) dramatically increases processing time.",
+      "**Overthinking:** LLMs can \"overthink\" and introduce unnecessary complexity or hallucination if not carefully managed.",
+      "**Experimental & Advanced:** Requires deep understanding of LLM capabilities and limitations; not suitable for most common use cases."
+    ],
+    "anti_patterns": []
+  },
+  "detection_signature": {
+    "imports": [
+      "langchain",
+      "langgraph",
+      "chain"
+    ],
+    "class_patterns": [],
+    "function_patterns": [
+      "def\\s+\\w+_chain\\(",
+      "\\.chain\\("
+    ],
+    "architectural_markers": [
+      "SequentialChain",
+      "SimpleSequentialChain"
+    ],
+    "config_markers": {}
+  },
+  "implementation_steps": [
+    {
+      "step_number": 1,
+      "title": "Define workflow steps",
+      "description": "Break down the task into sequential steps",
+      "code_snippet": null,
+      "framework_specific": false
+    },
+    {
+      "step_number": 2,
+      "title": "Implement step execution",
+      "description": "Create execution logic for each step",
+      "code_snippet": null,
+      "framework_specific": false
+    },
+    {
+      "step_number": 3,
+      "title": "Add validation and error handling",
+      "description": "Validate outputs and handle failures",
+      "code_snippet": null,
+      "framework_specific": false
+    }
+  ],
+  "customization_points": [],
+  "langchain_template": "",
+  "langgraph_template": "",
+  "pydantic_ai_template": "",
+  "crewai_template": "",
+  "setup_requirements": [],
+  "integration_notes": "",
+  "testing_guidance": ""
+}

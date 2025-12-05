@@ -1,0 +1,56 @@
+{
+  "id": "26-tool-use",
+  "name": "26. Tool Use",
+  "category": "agentic_pattern",
+  "pattern_type": "integration",
+  "complexity": "high",
+  "portability": "conditional",
+  "tldr": "When an AI needs external information or actions, it discovers available tools, checks permissions, and calls the right tool with proper parameters, including fallback methods for failures.",
+  "decision_criteria": {
+    "when_to_use": [
+      "Whenever external data, specialized computation, or specific actions (like file system access or API calls) are required.",
+      "For multi-step processes that involve interacting with external systems.",
+      "To provide agents with capabilities beyond their core language model function."
+    ],
+    "use_cases": [
+      "Research assistance",
+      "Data analysis",
+      "Customer service (e.g., accessing knowledge bases, CRM systems)",
+      "Content management (e.g., publishing to platforms)",
+      "Any multi-step workflow requiring interaction with diverse systems"
+    ],
+    "best_for": [
+      "customer service",
+      "research",
+      "data analysis"
+    ],
+    "pros": [
+      "**Quality Improvement:** Leverages external, reliable sources and functions.",
+      "**Error Reduction:** External tools can perform deterministic tasks more reliably than LLMs alone.",
+      "**Expanded Capabilities:** Allows agents to perform a wide range of actions beyond text generation."
+    ],
+    "cons": [
+      "**Misfires:** Agents might incorrectly select or use a tool, leading to wrong outputs that propagate errors.",
+      "**Tool Selection Complexity:** Matching the right tool to the need can be tricky, especially with many available tools.",
+      "**Error Handling:** Robust error handling and retry logic are needed for tool execution failures.",
+      "**Debugging Difficulty:** Tracing errors through multiple tool calls can be complex."
+    ],
+    "anti_patterns": []
+  },
+  "detection_signature": {
+    "imports": [],
+    "class_patterns": [],
+    "function_patterns": [],
+    "architectural_markers": [],
+    "config_markers": {}
+  },
+  "implementation_steps": [],
+  "customization_points": [],
+  "langchain_template": "",
+  "langgraph_template": "",
+  "pydantic_ai_template": "",
+  "crewai_template": "",
+  "setup_requirements": [],
+  "integration_notes": "",
+  "testing_guidance": ""
+}

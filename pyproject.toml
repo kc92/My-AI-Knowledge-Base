@@ -1,0 +1,145 @@
+[project]
+name = "ai-framework-builder"
+version = "1.0.0"
+description = "Dual-purpose build system that transforms human-readable markdown into AI-optimized formats"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "AI Agent Framework Team" }
+]
+keywords = [
+    "ai",
+    "documentation",
+    "rag",
+    "knowledge-graph",
+    "mcp",
+    "embeddings"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Documentation",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "mistune>=3.0.0",           # Markdown parsing
+    "pyyaml>=6.0",              # YAML output
+    "jsonschema>=4.20.0",       # Schema validation
+    "rdflib>=7.0.0",            # JSON-LD and RDF handling
+    "tiktoken>=0.5.0",          # Token counting
+    "rich>=13.0.0",             # CLI output formatting
+    "click>=8.1.0",             # CLI framework
+    "watchdog>=3.0.0",          # File watching for dev mode
+    "pydantic>=2.5.0",          # Data validation
+]
+
+[project.optional-dependencies]
+embeddings = [
+    "numpy>=1.24.0",            # Numerical operations
+    "faiss-cpu>=1.7.4",         # Vector similarity search
+    "openai>=1.0.0",            # OpenAI embeddings API
+    "sentence-transformers>=2.2.0",  # Local embeddings fallback
+]
+graph = [
+    "networkx>=3.2.0",          # Graph analysis
+    "pyvis>=0.3.2",             # Graph visualization
+]
+mcp = [
+    "mcp>=1.0.0",               # Model Context Protocol SDK
+]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "pytest-asyncio>=0.21.0",
+    "hypothesis>=6.90.0",
+    "ruff>=0.1.0",
+    "mypy>=1.7.0",
+    "types-PyYAML>=6.0.0",
+]
+all = [
+    "ai-framework-builder[embeddings,graph,mcp,dev]",
+]
+
+[project.scripts]
+ai-build = "build.cli:main"
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["build*", "tests*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort
+    "B",      # flake8-bugbear
+    "C4",     # flake8-comprehensions
+    "UP",     # pyupgrade
+    "ARG",    # flake8-unused-arguments
+    "SIM",    # flake8-simplify
+]
+ignore = [
+    "E501",   # line too long (handled by formatter)
+    "B008",   # do not perform function calls in argument defaults
+]
+
+[tool.ruff.isort]
+known-first-party = ["build"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+strict_optional = true
+
+[[tool.mypy.overrides]]
+module = [
+    "mistune.*",
+    "faiss.*",
+    "sentence_transformers.*",
+    "pyvis.*",
+    "mcp.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = [
+    "-v",
+    "--tb=short",
+    "--strict-markers",
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+]
+
+[tool.coverage.run]
+source = ["build"]
+branch = true
+omit = ["tests/*", "build/cli.py"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise NotImplementedError",
+    "if TYPE_CHECKING:",
+]

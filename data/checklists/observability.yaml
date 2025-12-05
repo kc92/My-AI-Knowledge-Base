@@ -1,0 +1,85 @@
+# Observability Best Practices Checklist
+checklist_id: "observability"
+checklist_name: "Observability & Monitoring"
+category: "observability"
+
+checks:
+  - id: "structured-logging"
+    name: "Structured Logging"
+    description: "Using structured logging (JSON format)"
+    severity: "high"
+    auto_fixable: true
+    detection:
+      patterns:
+        - "structlog"
+        - "json.*log"
+        - "logger.*info.*extra"
+    fix_suggestion: "Use structured logging library (structlog, python-json-logger)"
+    reference: "38-evaluation-monitoring.md"
+
+  - id: "distributed-tracing"
+    name: "Distributed Tracing"
+    description: "Distributed tracing implemented"
+    severity: "medium"
+    auto_fixable: true
+    detection:
+      patterns:
+        - "opentelemetry"
+        - "langsmith"
+        - "trace"
+        - "span"
+    fix_suggestion: "Add OpenTelemetry or LangSmith for distributed tracing"
+    reference: "38-evaluation-monitoring.md"
+
+  - id: "metrics-collection"
+    name: "Metrics Collection"
+    description: "Application metrics collected and exposed"
+    severity: "medium"
+    auto_fixable: true
+    detection:
+      patterns:
+        - "prometheus"
+        - "metrics"
+        - "counter"
+        - "histogram"
+    fix_suggestion: "Add Prometheus metrics or similar"
+    reference: "38-evaluation-monitoring.md"
+
+  - id: "llm-call-tracking"
+    name: "LLM Call Tracking"
+    description: "Track LLM API calls (tokens, cost, latency)"
+    severity: "high"
+    auto_fixable: true
+    detection:
+      patterns:
+        - "usage.*tokens"
+        - "track.*cost"
+        - "llm.*metrics"
+    fix_suggestion: "Add tracking for token usage, cost, and latency"
+    reference: "38-evaluation-monitoring.md"
+
+  - id: "error-tracking"
+    name: "Error Tracking Service"
+    description: "Error tracking service integrated (Sentry, etc.)"
+    severity: "high"
+    auto_fixable: true
+    detection:
+      patterns:
+        - "sentry"
+        - "error.*tracking"
+        - "capture_exception"
+    fix_suggestion: "Integrate Sentry or similar error tracking"
+    reference: "Production_Operations_Guide.md"
+
+  - id: "performance-monitoring"
+    name: "Performance Monitoring"
+    description: "Performance metrics monitored (response time, throughput)"
+    severity: "medium"
+    auto_fixable: false
+    detection:
+      patterns:
+        - "response.*time"
+        - "latency"
+        - "throughput"
+    fix_suggestion: "Add performance monitoring for critical paths"
+    reference: "38-evaluation-monitoring.md"

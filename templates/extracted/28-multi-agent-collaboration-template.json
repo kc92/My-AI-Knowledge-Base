@@ -1,0 +1,88 @@
+{
+  "id": "28-multi-agent-collaboration",
+  "name": "28. Multi-Agent Collaboration",
+  "category": "meta_analysis",
+  "pattern_type": "workflow",
+  "complexity": "high",
+  "portability": "conditional",
+  "tldr": "Multiple specialized agents work together on a complex task, coordinated by a central manager, often sharing a common memory.",
+  "decision_criteria": {
+    "when_to_use": [
+      "Highly complex tasks that benefit from diverse specializations.",
+      "Workflows requiring iterative refinement and multiple perspectives.",
+      "Projects where parallel processing of different components is advantageous."
+    ],
+    "use_cases": [
+      "Software development (e.g., different agents for coding, testing, documentation)",
+      "Product development (e.g., design, engineering, marketing agents)",
+      "Financial analysis (e.g., market research, risk assessment, reporting agents)",
+      "Content production/creation (e.g., writing, editing, fact-checking agents)",
+      "Research projects (e.g., data gathering, analysis, synthesis agents)"
+    ],
+    "best_for": [
+      "research"
+    ],
+    "pros": [
+      "**Specialization:** Leverages the unique capabilities of different agents.",
+      "**Parallel Processing:** Allows different parts of a task to be handled concurrently.",
+      "**Comprehensive Problem Solving:** Can tackle problems that are too large or complex for a single agent.",
+      "**Iterative Refinement:** Well-suited for processes that evolve through multiple stages of input and feedback."
+    ],
+    "cons": [
+      "**Setup and Testing Complexity:** Requires significant effort to set up, test, and maintain the system as LLMs evolve.",
+      "**Coordination Challenges:** Ensuring seamless interaction and clear communication protocols between agents is difficult.",
+      "**Shared Memory Management:** Designing a robust shared memory mechanism to avoid overlaps and focus on relevant memories is critical and complex.",
+      "**Debugging:** Identifying the source of errors in a network of interacting agents can be very challenging.",
+      "**Scaling Costs:** The more agents and interactions, the higher the computational and API costs."
+    ],
+    "anti_patterns": []
+  },
+  "detection_signature": {
+    "imports": [
+      "langchain",
+      "langgraph",
+      "chain"
+    ],
+    "class_patterns": [],
+    "function_patterns": [
+      "def\\s+\\w+_chain\\(",
+      "\\.chain\\("
+    ],
+    "architectural_markers": [
+      "SequentialChain",
+      "SimpleSequentialChain"
+    ],
+    "config_markers": {}
+  },
+  "implementation_steps": [
+    {
+      "step_number": 1,
+      "title": "Define workflow steps",
+      "description": "Break down the task into sequential steps",
+      "code_snippet": null,
+      "framework_specific": false
+    },
+    {
+      "step_number": 2,
+      "title": "Implement step execution",
+      "description": "Create execution logic for each step",
+      "code_snippet": null,
+      "framework_specific": false
+    },
+    {
+      "step_number": 3,
+      "title": "Add validation and error handling",
+      "description": "Validate outputs and handle failures",
+      "code_snippet": null,
+      "framework_specific": false
+    }
+  ],
+  "customization_points": [],
+  "langchain_template": "",
+  "langgraph_template": "",
+  "pydantic_ai_template": "",
+  "crewai_template": "",
+  "setup_requirements": [],
+  "integration_notes": "",
+  "testing_guidance": ""
+}

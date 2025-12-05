@@ -1,0 +1,88 @@
+{
+  "id": "41-exploration-discovery",
+  "name": "41. Exploration & Discovery",
+  "category": "meta_analysis",
+  "pattern_type": "workflow",
+  "complexity": "high",
+  "portability": "conditional",
+  "tldr": "Broadly explore a knowledge space (papers, data, experts), identify patterns, cluster themes, and then probe the most promising leads for deep investigation, extracting artifacts and synthesizing insights.",
+  "decision_criteria": {
+    "when_to_use": [
+      "For research projects of all kinds, where initial knowledge is limited, or a comprehensive understanding of a domain is needed.",
+      "When conducting competitive analysis or market research to identify trends and opportunities.",
+      "In fields requiring continuous innovation and the identification of novel solutions."
+    ],
+    "use_cases": [
+      "Academic research and scientific R&D departments.",
+      "Drug discovery and biomedical research.",
+      "Market intelligence and trend analysis.",
+      "Strategic foresight and technology scouting.",
+      "Any domain requiring a \"research agent\" to scope out valuable information."
+    ],
+    "best_for": [
+      "research"
+    ],
+    "pros": [
+      "**Innovation Enablement:** Can identify novel connections, patterns, and areas for further investigation that might be missed by human researchers.",
+      "**Comprehensive Coverage:** Efficiently explores vast amounts of information from diverse sources.",
+      "**Focused Investigation:** Helps narrow down broad research questions into actionable, promising leads.",
+      "**Artifact Generation:** Produces valuable outputs like conceptual models, curated datasets, and bibliographies."
+    ],
+    "cons": [
+      "**Time-Sensitive & Resource Heavy:** Can be very computationally intensive, especially when sifting through large documents and generating insights.",
+      "**Complexity of Sifting:** Determining what is truly relevant and novel versus noise requires sophisticated filtering and evaluation mechanisms.",
+      "**Hallucination Risk:** LLMs might generate plausible but incorrect connections or interpretations during the discovery phase.",
+      "**Subjectivity in Scoring:** \"Novelty score\" or \"potential impact\" can be subjective and difficult to quantify reliably.",
+      "**Requires Human Oversight:** While automated, human expertise is often needed to validate findings, especially for critical decisions."
+    ],
+    "anti_patterns": []
+  },
+  "detection_signature": {
+    "imports": [
+      "langchain",
+      "langgraph",
+      "chain"
+    ],
+    "class_patterns": [],
+    "function_patterns": [
+      "def\\s+\\w+_chain\\(",
+      "\\.chain\\("
+    ],
+    "architectural_markers": [
+      "SequentialChain",
+      "SimpleSequentialChain"
+    ],
+    "config_markers": {}
+  },
+  "implementation_steps": [
+    {
+      "step_number": 1,
+      "title": "Define workflow steps",
+      "description": "Break down the task into sequential steps",
+      "code_snippet": null,
+      "framework_specific": false
+    },
+    {
+      "step_number": 2,
+      "title": "Implement step execution",
+      "description": "Create execution logic for each step",
+      "code_snippet": null,
+      "framework_specific": false
+    },
+    {
+      "step_number": 3,
+      "title": "Add validation and error handling",
+      "description": "Validate outputs and handle failures",
+      "code_snippet": null,
+      "framework_specific": false
+    }
+  ],
+  "customization_points": [],
+  "langchain_template": "",
+  "langgraph_template": "",
+  "pydantic_ai_template": "",
+  "crewai_template": "",
+  "setup_requirements": [],
+  "integration_notes": "",
+  "testing_guidance": ""
+}

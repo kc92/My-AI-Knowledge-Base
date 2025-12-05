@@ -1,0 +1,30 @@
+graph LR
+    subgraph "RAG Implementation Components"
+        direction LR
+
+        Chunking("<b>1. Chunking</b><br>Semantic, recursive,<br>agentic strategies")
+        Embedding("<b>2. Embedding</b><br>Model selection<br><i>(Voyage-3-large 9.74% better than OpenAI)</i>")
+        Vector_DB("<b>3. Vector Database</b><br>Qdrant, Pinecone, pgvector, Weaviate")
+        Retrieval("<b>4. Retrieval</b><br>Hybrid search, reranking<br><i>(48% improvement)</i>")
+        Generation("<b>5. Generation</b><br>Context injection,<br>prompt construction")
+
+        Chunking --> Embedding --> Vector_DB --> Retrieval --> Generation
+
+        classDef componentStyle fill:#e3f2fd,stroke:#42a5f5,stroke-width:2px,rx:5px,ry:5px;
+        class Chunking,Embedding,Vector_DB,Retrieval,Generation componentStyle;
+    end
+
+    subgraph "Advanced RAG Patterns"
+        direction TB
+
+        GraphRAG("<b>GraphRAG</b><br><i>(76% improvement)</i>")
+        SelfRAG("<b>Self-RAG</b><br>Self-reflection on retrieval quality")
+        CRAG("<b>CRAG</b><br>Corrective RAG with web search fallback")
+
+        classDef patternStyle fill:#e8f5e9,stroke:#66bb6a,stroke-width:2px,rx:5px,ry:5px;
+        class GraphRAG,SelfRAG,CRAG patternStyle;
+    end
+
+    Generation -.-> GraphRAG
+    Generation -.-> SelfRAG
+    Generation -.-> CRAG

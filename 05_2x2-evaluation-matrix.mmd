@@ -1,0 +1,55 @@
+graph TD
+    subgraph " "
+        Title("<b>2x2 Evaluation Matrix</b>")
+        style Title fill:#ffffff,stroke:#ffffff,color:#000,font-size:18px,font-weight:bold;
+
+        subgraph "Vertical Axis Labels"
+            direction TB
+            Obj_Label("Objective")
+            Subj_Label("Subjective")
+            style Obj_Label fill:#ffffff,stroke:#ffffff,color:#000,font-weight:bold;
+            style Subj_Label fill:#ffffff,stroke:#ffffff,color:#000,font-weight:bold;
+        end
+
+        subgraph "Horizontal Axis Labels"
+            direction LR
+            PEX_Label("Per-Example Ground Truth")
+            UNI_Label("Universal Standard")
+            style PEX_Label fill:#ffffff,stroke:#ffffff,color:#000,font-weight:bold;
+            style UNI_Label fill:#ffffff,stroke:#ffffff,color:#000,font-weight:bold;
+        end
+
+        subgraph "Quadrant Content"
+            direction LR
+            subgraph "Objective Row"
+                direction LR
+                Q1_Content["<b>Objective + Per-Example</b><br>Code execution, exact match<br><i>(Automated Assertions)</i>"]
+                Q2_Content["<b>Objective + Universal</b><br>Factual accuracy<br><i>(Retrieval/Fact-Check)</i>"]
+                style Q1_Content fill:#e3f2fd,stroke:#42a5f5,stroke-width:2px,rx:5px,ry:5px;
+                style Q2_Content fill:#e8f5e9,stroke:#66bb6a,stroke-width:2px,rx:5px,ry:5px;
+            end
+
+            subgraph "Subjective Row"
+                direction LR
+                Q3_Content["<b>Subjective + Per-Example</b><br>Quality against rubric<br><i>(LM-as-Judge)</i>"]
+                Q4_Content["<b>Subjective + Universal</b><br>General quality criteria<br><i>(LM-as-Judge with Universal Rubric)</i>"]
+                style Q3_Content fill:#fff3e0,stroke:#ffa726,stroke-width:2px,rx:5px,ry:5px;
+                style Q4_Content fill:#f3e5f5,stroke:#ab47bc,stroke-width:2px,rx:5px,ry:5px;
+            end
+            Q1_Content --- Q3_Content
+            Q2_Content --- Q4_Content
+            linkStyle 0,1 stroke-width:0px,stroke:transparent;
+        end
+
+        Obj_Label --> Q1_Content
+        Obj_Label --> Q2_Content
+        Subj_Label --> Q3_Content
+        Subj_Label --> Q4_Content
+
+        PEX_Label --> Q1_Content
+        PEX_Label --> Q3_Content
+        UNI_Label --> Q2_Content
+        UNI_Label --> Q4_Content
+
+        linkStyle 2,3,4,5,6,7,8,9 stroke-width:0px,stroke:transparent;
+    end
